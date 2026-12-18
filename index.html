@@ -13,174 +13,218 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#fff;--ink:#111;--ink2:#555;--ink3:#999;--line:#ececec;--soft:#f6f6f6;--red:#e4272e;--blue:#2f6fed;--green:#1a9e5c;--nav:58px}
+:root{--bg:#fff;--ink:#111;--ink2:#3d3d3d;--ink3:#6b6b6b;--line:#e8e8e8;--soft:#f5f5f3;--red:#d8262c;--green:#13804a;--nav:60px;--max:1080px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;font-size:14px;letter-spacing:-.01em}
+html,body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;font-size:15px;letter-spacing:-.01em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:640px;margin:0 auto;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 24px)}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.wrap{max-width:var(--max);margin:0 auto;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 28px)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{max-width:var(--max);margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-weight:900;font-size:20px;letter-spacing:.18em}
-.hsub{font-size:11px;color:var(--ink3)}
-.hbtn{width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.hsub{font-size:12px;color:var(--ink3);margin-top:1px}
+.hbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
 .hbtn svg{width:21px;height:21px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav)}
-nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.04em;position:relative}
+nav.tabs .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--ink3);position:relative}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button.on{color:var(--ink)}
-.dot{position:absolute;top:8px;left:calc(50% + 8px);width:6px;height:6px;border-radius:50%;background:var(--red)}
-section{padding:18px 16px 4px}
-.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.sh h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
-.sh .more{font-size:12px;color:var(--ink3)}
-.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase;margin-bottom:4px}
+.dot{position:absolute;top:8px;left:calc(50% + 8px);width:7px;height:7px;border-radius:50%;background:var(--red)}
+section{padding:20px 16px 4px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sh .more{font-size:13px;color:var(--ink3);white-space:nowrap}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ink3);margin-bottom:4px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 2px;margin:0 -16px 12px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff}
+.chip{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink2);background:#fff}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sortbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink3);margin-bottom:10px}
-.sortbar select{border:0;background:none;font-size:12px;font-weight:700;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.p{min-width:0}
-.p{display:block;text-align:left;width:100%}
+.chip.tg.on{background:#e9f5ee;color:var(--green);border-color:#bfe3cd}
+.sortbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink3);margin-bottom:12px}
+.sortbar select{border:0;background:none;font-size:13.5px;font-weight:700;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.p{display:block;text-align:left;width:100%;min-width:0}
 .p .ph{position:relative;aspect-ratio:3/4;background:var(--soft);border-radius:4px;overflow:hidden}
 .p .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .p .tags{position:absolute;left:6px;top:6px;display:flex;gap:4px;flex-wrap:wrap}
-.tag{font-size:10px;font-weight:800;padding:3px 6px;border-radius:3px;background:#fff;color:var(--ink);letter-spacing:.02em}
-.tag.new{background:var(--ink);color:#fff}.tag.down{background:var(--red);color:#fff}.tag.fit{background:#fff;color:var(--green)}
-.p .heart{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
-.p .heart svg{width:16px;height:16px}
-.p .br{font-size:11.5px;font-weight:800;margin-top:8px;letter-spacing:.01em}
-.p .nm{font-size:12.5px;color:var(--ink2);line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
-.p .pr{margin-top:5px;font-size:14.5px;font-weight:800;display:flex;gap:6px;align-items:baseline}
+.tag{font-size:11px;font-weight:800;padding:3px 7px;border-radius:3px;background:#fff;color:var(--ink)}
+.tag.new{background:var(--ink);color:#fff}.tag.down{background:var(--red);color:#fff}.tag.fit{color:var(--green)}
+.p .heart{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.p .heart svg{width:17px;height:17px}
+.p .br{font-size:12.5px;font-weight:800;margin-top:9px}
+.p .nm{font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.p .pr{margin-top:5px;font-size:16px;font-weight:800;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .p .pr .off{color:var(--red)}
-.p .pr s{font-size:11.5px;color:var(--ink3);font-weight:500}
-.p .meta{font-size:11px;color:var(--ink3);margin-top:3px}
+.p .pr s{font-size:12.5px;color:var(--ink3);font-weight:500}
+.p .meta{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.4}
 .hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .hs::-webkit-scrollbar{display:none}
-.hs .p{flex:none;width:132px}
-.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--soft);border-radius:8px;margin-bottom:8px;font-size:13px;line-height:1.45}
-.alert b{font-weight:800}.alert .d{font-size:11px;color:var(--ink3);flex:none;padding-top:1px}
-.row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;width:100%;text-align:left}
+.hs .p{flex:none;width:140px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--soft);border-radius:8px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.alert .d{font-size:12px;color:var(--ink3);flex:none;padding-top:2px}
+.warn{background:#fff6e6;border:1px solid #f3dfb5;border-radius:8px;padding:11px 13px;font-size:14px;line-height:1.5;margin:10px 0}
+.row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center;width:100%;text-align:left}
 .row:last-child{border-bottom:0}
-.thumb{width:64px;height:84px;flex:none;border-radius:4px;background:var(--soft);overflow:hidden;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--ink3);text-align:center;line-height:1.2;padding:4px}
+.thumb{width:58px;height:74px;flex:none;border-radius:4px;background:var(--soft);overflow:hidden;display:grid;place-items:center;color:#8a8a84}
 .thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:34px;height:34px}
 .row .tx{flex:1;min-width:0}
-.row .t1{font-size:11.5px;font-weight:800}
-.row .t2{font-size:13.5px;color:var(--ink);margin-top:2px;line-height:1.35;word-break:keep-all}
-.row .t3{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.4}
-.row .rt{text-align:right;flex:none}
-.big{font-size:15px;font-weight:800}
-.pos{color:var(--green)}.neg{color:var(--red)}
-.tile{aspect-ratio:3/4;border-radius:4px;background:var(--soft);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;position:relative;overflow:hidden}
-.tile .ty{position:absolute;left:12px;top:12px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ink3)}
-.tile .bn{font-size:13px;font-weight:900;line-height:1.2;word-break:keep-all}
-.tile .nn{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c-아우터{background:#efece6}.c-상의{background:#e9edf2}.c-하의{background:#e6ebf3}.c-신발{background:#efe9e4}.c-소품{background:#eef0ea}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:16px}
-.stats div{padding:12px 0;text-align:center}.stats b{display:block;font-size:17px;font-weight:900}.stats span{font-size:11px;color:var(--ink3)}
-.seg{display:flex;border-bottom:1px solid var(--line);margin:0 -16px 14px;padding:0 16px}
-.seg button{padding:10px 0;margin-right:20px;font-size:14px;font-weight:700;color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.row .t1{font-size:12.5px;font-weight:800}
+.row .t2{font-size:15px;margin-top:2px;line-height:1.35;word-break:keep-all}
+.row .t3{font-size:13px;color:var(--ink3);margin-top:4px;line-height:1.45}
+.row .rt{text-align:right;flex:none;max-width:42%}
+.big{font-size:16px;font-weight:800}
+.pos{color:var(--green)!important}.neg{color:var(--red)!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:16px}
+.stats div{padding:13px 4px;text-align:center}.stats b{display:block;font-size:18px;font-weight:900}.stats span{font-size:12px;color:var(--ink3)}
+.seg{display:flex;border-bottom:1px solid var(--line);margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:none;padding:11px 0;margin-right:22px;font-size:15px;font-weight:700;color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px}
 .seg button.on{color:var(--ink);border-color:var(--ink)}
-.gap{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.gap .n{font-weight:800;flex:1}.gap .c{font-size:12px;color:var(--ink3)}
-.gap.zero{border-color:var(--ink)}.gap.skip{opacity:.45}
-.sbtn{font-size:12px;font-weight:700;padding:7px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:0 12px;margin-bottom:12px}
+.search svg{width:18px;height:18px;color:var(--ink3);flex:none}
+.search input{flex:1;border:0;outline:none;padding:11px 0;font-size:16px;background:none}
+.tools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--ink3)}
+.tools select{border:0;background:none;font-weight:700;color:var(--ink);font-size:13.5px}
+.vt{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.vt button{padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--ink3)}.vt button.on{background:var(--ink);color:#fff}
+.tile{aspect-ratio:3/4;border-radius:4px;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden;color:#8a8a84}
+.tile svg{width:46%;height:46%}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gap{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gap .n{font-weight:800;flex:1;min-width:110px}.gap .c{font-size:13px;color:var(--ink3)}
+.gap.zero{border-color:var(--ink)}.gap.skip{opacity:.5}
+.sbtn{font-size:13px;font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
 .sbtn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn{display:block;width:100%;padding:15px;border-radius:4px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;text-align:center}
+.btn{display:block;width:100%;padding:15px;border-radius:4px;background:var(--ink);color:#fff;font-weight:800;font-size:15.5px;text-align:center}
 .btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink3);border:1px solid var(--line)}
+.btn:disabled{opacity:.35}
 .btn2{display:flex;gap:8px}.btn2>*{flex:1}
-.fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);z-index:25;height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.empty{padding:40px 0;text-align:center;color:var(--ink3);font-size:13px;line-height:1.6}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;opacity:0;transition:opacity .2s}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:14px 14px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .25s ease;padding:0 0 calc(env(safe-area-inset-bottom) + 16px);max-width:640px;margin:0 auto}
+.fab{position:fixed;right:max(16px,calc(50% - var(--max)/2 + 16px));bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);z-index:25;height:46px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.empty{padding:40px 0;text-align:center;color:var(--ink3);font-size:14px;line-height:1.6}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:50;opacity:0;transition:opacity .2s;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:14px 14px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .25s ease;padding:0 0 calc(env(safe-area-inset-bottom) + 18px);max-width:640px;margin:0 auto}
 .sheet.open{transform:none}.sheet-bg.open{opacity:1}
 .sheet .grab{width:36px;height:4px;border-radius:2px;background:#ddd;margin:8px auto 4px}
 .sheet .sb{padding:8px 18px 4px}
-.sheet h3{font-size:18px;font-weight:800;margin:6px 0 14px;letter-spacing:-.02em}
+.sheet h3{font-size:19px;font-weight:800;margin:6px 0 14px;letter-spacing:-.02em;line-height:1.35}
 .hero{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--soft);display:block}
-.kv{display:grid;grid-template-columns:84px 1fr;gap:8px 10px;font-size:13px;margin:12px 0}
-.kv dt{color:var(--ink3)}.kv dd{font-weight:600}
-.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
-.cmp th,.cmp td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}.cmp th{color:var(--ink3);font-weight:600}
-.desc{font-size:12.5px;color:var(--ink2);line-height:1.6;background:var(--soft);padding:12px;border-radius:6px;margin:10px 0;white-space:pre-line}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:8px 10px;font-size:14.5px;margin:12px 0}
+.kv dt{color:var(--ink3)}.kv dd{font-weight:600;line-height:1.45}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.cmp th,.cmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}.cmp th{color:var(--ink3);font-weight:600}.cmp td.l{text-align:left;color:var(--ink2);font-weight:600}
+.desc{font-size:14px;color:var(--ink2);line-height:1.6;background:var(--soft);padding:12px;border-radius:6px;margin:10px 0;white-space:pre-line}
+h4{font-size:15px;font-weight:800;margin:18px 0 6px}
 label.f{display:block;margin-bottom:12px}
-label.f span{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px}
-label.f input,label.f select,label.f textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:11px 12px;background:#fff;font-size:15px}
+label.f>span{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+label.f input,label.f select,label.f textarea{width:100%;border:1px solid #d6d6d6;border-radius:4px;padding:11px 12px;background:#fff;font-size:16px}
 label.f textarea{min-height:64px;resize:vertical}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 70px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;white-space:nowrap}
-.sync{font-size:11px;color:var(--ink3)}
-.note{font-size:12px;color:var(--ink3);line-height:1.6}
-.list-card{border-top:1px solid var(--ink)}
-.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-right:4px}
-
+.hint{font-size:12.5px;color:var(--ink3);margin-top:4px;min-height:16px}.hint.bad{color:var(--red)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.photo{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.photo .thumb{width:72px;height:92px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 72px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;max-width:90vw;text-align:center}
+.note{font-size:13.5px;color:var(--ink3);line-height:1.6}
+.list-card{border-top:1.5px solid var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink2);margin:0 4px 2px 0}
+.pill.red{background:#fdecec;color:var(--red)}.pill.green{background:#e8f6ee;color:var(--green)}.pill.dark{background:var(--ink);color:#fff}
 .lock{min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-.lock .logo{font-size:30px;margin-bottom:6px}.lock p{color:var(--ink3);font-size:13px;margin-bottom:22px;line-height:1.6}
-.lock input{width:220px;text-align:center;font-size:26px;letter-spacing:.4em;border:0;border-bottom:2px solid var(--ink);padding:8px 0;outline:none;background:none}
-.lock .btn{width:220px;margin-top:22px}.lock .err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+.lock .logo{font-size:30px;margin-bottom:8px}.lock p{color:var(--ink3);font-size:14px;margin-bottom:22px;line-height:1.6}
+.lock input{width:230px;text-align:center;font-size:26px;letter-spacing:.4em;border:0;border-bottom:2px solid var(--ink);padding:8px 0;outline:none;background:none}
+.lock .btn{width:230px;margin-top:22px}.lock .err{color:var(--red);font-size:14px;margin-top:12px;min-height:20px}
 body.locked nav.tabs,body.locked #reload{display:none}
-.pill.red{background:#fdecec;color:var(--red)}.pill.green{background:#e8f6ee;color:var(--green)}
+details summary{cursor:pointer}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
+<header><div class="in">
   <div><div class="logo">KURA</div><div class="hsub" id="upd">불러오는 중…</div></div>
   <button class="hbtn" id="reload" aria-label="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
-</header>
-<main id="view"></main>
-</div>
+</div></header>
+<div class="wrap"><main id="view"></main></div>
 <nav class="tabs"><div class="in">
-  <button data-t="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>SHOP<span class="dot" id="dot-shop" hidden></span></button>
-  <button data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>WISH</button>
-  <button data-t="closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V9l8.5 6.3a1 1 0 0 1-.6 1.8H4.1a1 1 0 0 1-.6-1.8L12 9"/></svg>CLOSET</button>
-  <button data-t="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></svg>MY</button>
+  <button data-t="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>매물<span class="dot" id="dot-shop" hidden></span></button>
+  <button data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>살 것</button>
+  <button data-t="closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V9l8.5 6.3a1 1 0 0 1-.6 1.8H4.1a1 1 0 0 1-.6-1.8L12 9"/></svg>옷장</button>
+  <button data-t="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></svg>내 정보<span class="dot" id="dot-my" hidden></span></button>
 </div></nav>
 <div class="sheet-bg" id="sbg"></div>
 <div class="sheet" id="sheet"></div>
 
 <script>
-const APPV='k2';
+const APPV='k3';
 const OWNER='warren0867',REPO='hub-data',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const CFG='closet/closet.json',WATCH='closet/watch.json';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const won=n=>n==null||n===''?'':Number(n).toLocaleString('ko-KR')+'원';
-const man=n=>{if(n==null)return'';const m=n/10000;return(m%1?m.toFixed(m<10?2:1).replace(/\.?0+$/,''):m)+'만'};
-const today=()=>{const d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,10)};
-const dago=(s)=>{if(!s)return'';const n=Math.round((new Date(today())-new Date(s.slice(0,10)))/864e5);return n<=0?'오늘':n===1?'어제':n<30?n+'일 전':Math.round(n/30)+'달 전'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('기기 저장 공간이 부족해요')}}};
+const kst=()=>new Date(Date.now()+9*36e5).toISOString();
+const today=()=>kst().slice(0,10);
+const daysAgo=n=>new Date(Date.now()+9*36e5-n*864e5).toISOString().slice(0,10);
+const won=n=>n==null||n===''||isNaN(n)?'':Number(n).toLocaleString('ko-KR')+'원';
+const man=n=>{if(n==null||n==='')return'';const m=n/10000;return(Number.isInteger(m)?m:+m.toFixed(1))+'만원'};
+const dago=s=>{if(!s)return'';const n=Math.round((new Date(today())-new Date(s.slice(0,10)))/864e5);return n<=0?'오늘':n===1?'어제':n<30?n+'일 전':Math.round(n/30)+'달 전'};
+/* 가격 입력: "12.5만" "12만 5천" "125,000" "13"(→13만) 모두 처리 */
+function parseWon(s){
+  s=String(s??'').trim().replace(/[,\s원]/g,'');if(!s)return null;
+  let m=s.match(/^(\d+(?:\.\d+)?)만(?:(\d+(?:\.\d+)?)천)?(\d+)?$/);if(m)return Math.round(+m[1]*1e4+(m[2]?+m[2]*1e3:0)+(m[3]?+m[3]:0));
+  m=s.match(/^(\d+(?:\.\d+)?)천$/);if(m)return Math.round(+m[1]*1e3);
+  if(!/^\d+(\.\d+)?$/.test(s))return NaN;
+  const n=+s;return n<1000?Math.round(n*1e4):Math.round(n);
+}
 const COND={NEW:'새상품',GOOD_CONDITION:'상태 좋음',LIGHTLY_WORN:'가볍게 입음',WORN:'사용감 있음'};
-const KD={'아우터':'아우터','셔츠':'셔츠','스웻':'스웻·니트','티':'티'};
+const KDN={'아우터':'아우터','셔츠':'셔츠','스웻':'스웻·니트','티':'티'};
 const furl=k=>`https://fruitsfamily.com/product/${k}`;
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2300)}
+const oid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-/* ---------- GitHub ---------- */
-const token=()=>ls.get('kura-token','')||ls.get('hub-token','');
+/* ---------- 아이콘(사진 없는 옷) ---------- */
+const IC={
+ jacket:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M18 7l6 4 6-4 9 5 4 14-6 2-1-7v21H12V21l-1 7-6-2 4-14z"/><path d="M24 11v30M20 26h-4M32 26h-4"/></svg>',
+ shirt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 7l5 5 5-5 9 4 5 14-6 2-2-6v21H13V21l-2 6-6-2 5-14z"/><path d="M24 12v29M19 7l1 6 4-1M29 7l-1 6-4-1"/><circle cx="24" cy="20" r=".8"/><circle cx="24" cy="27" r=".8"/><circle cx="24" cy="34" r=".8"/></svg>',
+ sweat:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M18 8c2 3 10 3 12 0l9 4 5 17-6 2-3-9v18l2 2H11l2-2V22l-3 9-6-2 5-17z"/><path d="M13 38h22"/></svg>',
+ tee:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M18 8c2 3 10 3 12 0l10 5-4 8-5-2v22H17V19l-5 2-4-8z"/></svg>',
+ pants:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 6h20l3 36h-9l-4-24-4 24h-9z"/><path d="M14 11h20M18 6v5M30 6v5"/></svg>',
+ shoe:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 30V18h10l4 6 12 3c6 1 10 3 10 7v2H6z"/><path d="M6 36h36M21 24l-2 3M25 25l-2 3"/></svg>',
+ acc:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="9"/><path d="M24 19v5l3 2M19 9h10l1 7M19 39h10l1-7M18 16l1-7M18 32l1 7"/></svg>'
+};
+function iconFor(it){const t=(it.type||'')+' '+(it.cat||'');
+  if(it.cat==='신발'||/부츠|스니커|독일군|로퍼/.test(t))return IC.shoe;if(it.cat==='하의')return IC.pants;
+  if(it.cat==='소품')return IC.acc;if(/스웻|니트|써멀/.test(t))return IC.sweat;if(/포켓티|헨리/.test(t))return IC.tee;
+  if(/셔츠|샴브레|플란넬/.test(t))return IC.shirt;return IC.jacket}
+
+/* ---------- 사진(이 기기에만, IndexedDB) ---------- */
+const IDB={db:null,urls:{},
+  open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open('kura',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+  async put(id,blob){const db=await this.open();await new Promise((ok,no)=>{const t=db.transaction('img','readwrite');t.objectStore('img').put(blob,id);t.oncomplete=ok;t.onerror=no});if(this.urls[id])URL.revokeObjectURL(this.urls[id]);delete this.urls[id]},
+  async del(id){try{const db=await this.open();await new Promise(ok=>{const t=db.transaction('img','readwrite');t.objectStore('img').delete(id);t.oncomplete=ok})}catch(e){}delete this.urls[id]},
+  async url(id){if(id in this.urls)return this.urls[id];try{const db=await this.open();const b=await new Promise(ok=>{const r=db.transaction('img').objectStore('img').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)});return this.urls[id]=b?URL.createObjectURL(b):null}catch(e){return this.urls[id]=null}}
+};
+async function fillPhotos(){for(const el of $$('[data-photo]')){const u=await IDB.url(el.dataset.photo);if(u&&el.isConnected)el.innerHTML=`<img src="${u}" alt="">`}}
+function shrink(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const m=900,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.onerror=no;img.src=URL.createObjectURL(file)})}
+
+/* ---------- GitHub(토큰 모드) ---------- */
+const token=()=>ls.get('kura-token','');
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x)};
 async function gh(path,opt={}){
   const r=await fetch(API+path+(opt.method?'':`?t=${Date.now()}`),{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
-  if(r.status===404&&!opt.method)return null;
-  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
-  return r.json();
-}
-async function getJson(p){const r=await gh(p);if(!r)return{data:null,sha:null};
-  if(r.content===''&&r.download_url===null)return{data:null,sha:r.sha};
-  let txt=r.content?b64d(r.content):null;
+  if(r.status===404&&!opt.method)return null;if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()}
+async function getJson(p){const r=await gh(p);if(!r)return{data:null,sha:null};let txt=r.content?b64d(r.content):null;
   if(!txt){const raw=await fetch(API+p+`?t=${Date.now()}`,{cache:'no-store',headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github.raw'}});txt=await raw.text()}
   return{data:JSON.parse(txt),sha:r.sha}}
 async function putJson(p,data,sha,msg){return gh(p,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(data,null,1)+'\n'),...(sha?{sha}:{})})})}
 
-/* ---------- 상태 ---------- */
+/* ---------- 상태·변경(ops) ---------- */
 const S={cfg:ls.get('kura-cfg',null),watch:ls.get('kura-watch',null),q:ls.get('kura-q',[]),tab:ls.get('kura-tab','shop'),
-  f:{kd:'all',sort:'score'},cl:{cat:'all',view:'items'},syncing:false,err:''};
+  f:{kd:'all',sort:'score',fitOnly:false},cl:{cat:'all',view:'items',q:'',sort:'recent',mode:ls.get('kura-clmode','list')},err:'',locked:false};
+S.q=S.q.map(o=>o.oid?o:{...o,oid:oid()});
+/* 앱과 맥(kura_apply.py)이 같은 규칙으로 적용 */
 function applyOp(c,o){
-  const up=(arr,key,v)=>{const i=arr.findIndex(x=>x[key]===v[key]);if(i<0)arr.push(v);else arr[i]={...arr[i],...v}};
-  c.items=c.items||[];c.wish=c.wish||[];c.favs=c.favs||[];c.hidden=c.hidden||[];c.skipTypes=c.skipTypes||[];
+  const up=(arr,key,v)=>{const i=arr.findIndex(x=>String(x[key])===String(v[key]));if(i<0)arr.push(v);else arr[i]={...arr[i],...v}};
+  for(const k of['items','wish','favs','hidden','skipTypes','applied'])c[k]=c[k]||[];
   switch(o.op){
     case'item':up(c.items,'id',o.v);break;
     case'delItem':c.items=c.items.filter(x=>x.id!==o.id);break;
@@ -188,30 +232,33 @@ function applyOp(c,o){
     case'delWish':c.wish=c.wish.filter(x=>x.id!==o.id);break;
     case'fav':up(c.favs,'fid',o.v);break;
     case'delFav':c.favs=c.favs.filter(x=>String(x.fid)!==String(o.fid));break;
-    case'hide':if(!c.hidden.includes(o.id))c.hidden.push(o.id);break;
+    case'hide':if(!c.hidden.map(String).includes(String(o.id)))c.hidden.push(String(o.id));break;
+    case'unhide':c.hidden=c.hidden.filter(x=>String(x)!==String(o.id));break;
     case'skip':c.skipTypes=o.on?[...new Set([...c.skipTypes,o.type])]:c.skipTypes.filter(t=>t!==o.type);break;
-    case'sizes':c.sizes={...c.sizes,...o.v};break;
+    case'sizes':c.sizes={...(c.sizes||{}),...o.v};break;
   }
   return c;
 }
+const clone=o=>JSON.parse(JSON.stringify(o));
+function pending(base){const done=new Set((base?.applied)||[]);return S.q.filter(o=>!done.has(o.oid))}
 function act(o,msg){
-  S.q.push(o);ls.set('kura-q',S.q);
+  o={...o,oid:oid()};S.q.push(o);ls.set('kura-q',S.q);
   if(S.cfg){applyOp(S.cfg,o);ls.set('kura-cfg',S.cfg)}
   render();if(msg)toast(msg);flush();
 }
 async function flush(){
   if(!S.q.length||!token()||S.flushing)return;S.flushing=true;
-  try{
-    for(let n=0;n<3;n++){
-      const r=await getJson(CFG);const ops=[...S.q];
-      const data=ops.reduce(applyOp,r.data||{});
-      try{await putJson(CFG,data,r.sha,`kura: ${ops.map(o=>o.op).join(',')}`);
-        S.q=S.q.slice(ops.length);ls.set('kura-q',S.q);S.cfg=S.q.reduce(applyOp,JSON.parse(JSON.stringify(data)));ls.set('kura-cfg',S.cfg);break}
-      catch(e){if(e.status!==409||n>=2)throw e}
-    }
+  try{for(let n=0;n<3;n++){
+      const r=await getJson(CFG);const base=r.data||{};const ops=pending(base);
+      if(!ops.length){S.q=[];ls.set('kura-q',[]);break}
+      const data=ops.reduce(applyOp,clone(base));data.applied=[...(data.applied||[]),...ops.map(o=>o.oid)].slice(-800);
+      try{await putJson(CFG,data,r.sha,`kura: ${ops.map(o=>o.op).join(',')}`);S.q=S.q.filter(o=>!ops.some(p=>p.oid===o.oid));ls.set('kura-q',S.q);S.cfg=S.q.reduce(applyOp,clone(data));ls.set('kura-cfg',S.cfg);break}
+      catch(e){if(e.status!==409||n>=2)throw e}}
   }catch(e){S.err='저장 대기 중 · '+(e.status||'오프라인')}
   S.flushing=false;renderHead();
 }
+
+/* ---------- 비밀번호 모드 ---------- */
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const tb64=b=>{let x='';new Uint8Array(b).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
 async function decryptWith(raw,enc){
@@ -224,267 +271,333 @@ async function deriveRaw(pin,enc){
   return crypto.subtle.deriveBits({name:'PBKDF2',salt:ub64(enc.salt),iterations:enc.iter,hash:'SHA-256'},base,256);
 }
 function useData(d){
-  S.cfg=S.q.reduce(applyOp,d.cfg);ls.set('kura-cfg',S.cfg);
+  // 맥에 반영된 변경(applied)만 자동으로 빠짐 → 반영 전 변경은 사라지지 않음
+  S.q=pending(d.cfg);ls.set('kura-q',S.q);
+  S.cfg=S.q.reduce(applyOp,clone(d.cfg));ls.set('kura-cfg',S.cfg);
   S.watch=d.watch;ls.set('kura-watch',S.watch);S.locked=false;S.err='';
 }
+async function fetchEnc(){const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('no data');return r.json()}
 async function loadPin(){
   S.syncing=true;renderHead();
   try{
-    const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok)throw new Error('no data');
-    S.enc=await r.json();
+    S.enc=await fetchEnc();
     const kk=ls.get('kura-key',null);
-    if(kk&&kk.salt===S.enc.salt){
-      try{useData(await decryptWith(ub64(kk.k),S.enc))}catch(e){ls.set('kura-key',null);S.locked=true}
-    }else S.locked=true;
+    if(kk&&kk.salt===S.enc.salt){try{useData(await decryptWith(ub64(kk.k),S.enc))}catch(e){ls.set('kura-key',null);S.locked=true}}
+    else S.locked=true;
   }catch(e){S.err='오프라인 · 저장된 화면';S.locked=!S.cfg}
   S.syncing=false;render();
 }
 async function unlock(){
-  const pin=$('#pin').value.trim();if(!pin||!S.enc)return;
-  $('#pin-go').textContent='여는 중…';
+  const pin=$('#pin').value.trim();const err=$('#pin-err'),go=$('#pin-go');
+  if(!pin){err.textContent='비밀번호를 넣어 주세요';return}
+  go.disabled=true;go.textContent='여는 중…';err.textContent='';
+  try{if(!S.enc)S.enc=await fetchEnc()}catch(e){err.textContent='인터넷 연결을 확인해 주세요';go.disabled=false;go.textContent='열기';return}
   try{const raw=await deriveRaw(pin,S.enc);useData(await decryptWith(raw,S.enc));ls.set('kura-key',{salt:S.enc.salt,k:tb64(raw)});render();toast('열렸어요')}
-  catch(e){$('#pin-err').textContent='비밀번호가 달라요';$('#pin-go').textContent='열기';$('#pin').value=''}
+  catch(e){err.textContent='비밀번호가 달라요';go.disabled=false;go.textContent='열기';$('#pin').value=''}
 }
 async function load(){
   if(!token())return loadPin();
   S.syncing=true;renderHead();
-  try{
-    const [c,w]=await Promise.all([getJson(CFG),getJson(WATCH)]);
-    if(c.data){S.cfg=S.q.reduce(applyOp,c.data);ls.set('kura-cfg',S.cfg)}
-    if(w.data){delete w.data.dcache;delete w.data.seen;S.watch=w.data;ls.set('kura-watch',S.watch)}
-    S.err='';
+  try{const[c,w]=await Promise.all([getJson(CFG),getJson(WATCH)]);
+    if(c.data){S.q=pending(c.data);ls.set('kura-q',S.q);S.cfg=S.q.reduce(applyOp,clone(c.data));ls.set('kura-cfg',S.cfg)}
+    if(w.data){delete w.data.dcache;delete w.data.seen;delete w.data.alerted;S.watch=w.data;ls.set('kura-watch',S.watch)}S.err='';S.locked=false;
   }catch(e){S.err=e.status===401?'토큰을 확인해 주세요':'오프라인 · 저장된 화면'}
   S.syncing=false;render();flush();
 }
 function renderHead(){
   const w=S.watch;
-  $('#upd').textContent=S.locked?'':!token()&&!S.cfg?'불러오는 중…':S.syncing?'불러오는 중…':S.err?S.err:(w?`매물 갱신 ${w.updated.slice(5).replace('-','/')}`:'')+(S.q.length?(token()?` · 저장 대기 ${S.q.length}`:` · 바꾼 것 ${S.q.length}건 (MY에서 보내기)`):'');
-  const fresh=(w?.alerts||[]).some(a=>a.d.slice(0,10)>=new Date(Date.now()+9*36e5-2*864e5).toISOString().slice(0,10));
-  $('#dot-shop').hidden=!fresh;
+  $('#upd').textContent=S.locked?'':S.syncing?'불러오는 중…':S.err?S.err:(w?`매물 갱신 ${w.updated.slice(5,16).replace('-','/')}`:'');
+  $('#dot-shop').hidden=!(w?.alerts||[]).some(a=>a.d.slice(0,10)>=daysAgo(2));
+  $('#dot-my').hidden=!(S.q.length&&!token());
 }
+
+/* ---------- 사이즈 판정 (화면에서 매번 계산 → 내 사이즈 바꾸면 바로 반영) ---------- */
+function rangeState(v,[lo,hi],slack){if(v==null)return null;if(v<lo-1)return'small';if(v<=hi)return'in';if(v<=hi+slack)return'roomy';return'big'}
+function fitInfo(x){
+  const kd=x.kd||'';if(kd==='하의'||kd==='신발')return{k:'na',label:''};
+  const sz=S.cfg?.sizes||{};const ms=x.ms||{};const outer=kd==='아우터';
+  const c=rangeState(ms.ch,sz.chest||[49,52],outer?4:2),s=rangeState(ms.sh,sz.shoulder||[42,45],outer?3:1);
+  if(!c&&!s)return{k:'unk',label:'실측 미확인'};
+  if(c==='big'||s==='big')return{k:'big',label:'클 수 있음'};
+  if(c==='small'||s==='small')return{k:'small',label:'작을 수 있음'};
+  if(c&&s)return c==='in'&&s==='in'?{k:'ok',label:'실측 일치'}:{k:'roomy',label:'여유핏'};
+  if(c)return c==='in'?{k:'part',label:'가슴만 확인'}:{k:'roomy',label:'여유핏(가슴만)'};
+  return{k:'part',label:'어깨만 확인'};
+}
+
+/* ---------- 중복 구매 방지: 매물 제목 → 종류 ---------- */
+const TYPEKW=[['덱자켓',/덱\s?자켓|덱자켓|N-1|덱\s?후크|deck/i],['가죽재킷',/레더|가죽|호스하이드|홀스하이드|A-2|스웨이드|leather/i],['피쉬테일·파카',/피쉬테일|파카|M-?65|M-?51|M-?48/i],
+ ['데님재킷',/데님\s?(자켓|재킷)|트러커|1세대|2세대|3세대|도그\s?이어|스윙\s?탑/i],['커버올·워크재킷',/커버올|워크\s?자켓|워크\s?재킷|초어|레일로드|와바시\s?(워크)?(자켓|코트)/i],
+ ['베스트',/베스트|조끼/],['울코트·피코트',/피코트|코트/],['샴브레이',/샴브레/],['웨스턴셔츠',/웨스턴/],['플란넬',/플란넬|넬셔츠|체크\s?셔츠/],['헨리넥',/헨리/],
+ ['써멀',/써멀|서멀|와플/],['스웻',/스웻|맨투맨|후드/],['니트·가디건',/니트|스웨터|가디건/],['워크셔츠',/워크\s?셔츠|밀리터리\s?셔츠|셔츠/],['포켓티',/티셔츠|포켓\s?티|롱슬리브/]];
+function typeOfTitle(t){for(const[k,re]of TYPEKW)if(re.test(t))return k;return''}
+function owned(type){return type?(S.cfg?.items||[]).filter(i=>i.type===type&&(i.state||'have')==='have'):[]}
 
 /* ---------- 공용 ---------- */
 const hidden=()=>new Set((S.cfg?.hidden||[]).map(String));
 const favSet=()=>new Set((S.cfg?.favs||[]).map(f=>String(f.fid)));
-function fitOf(x){
-  const sz=S.cfg?.sizes||{};const ms=x.ms||{};
-  if(x.fit==='ok')return'실측 맞음';if(x.fit==='big')return'큼';if(x.fit==='small')return'작음';return'';
-}
 function dropped(x){const h=x.hist||[];return h.length>1&&h[h.length-1][1]<h[h.length-2][1]?h[h.length-2][1]:0}
-function brandOf(x){const b=(x.b||'').replace(/-/g,' ');return b?b.toUpperCase():''}
+const brandOf=x=>(x.b||'').replace(/-/g,' ').toUpperCase();
 const HEART=on=>`<svg viewBox="0 0 24 24" fill="${on?'#111':'none'}" stroke="#111" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
-function pcard(x,opt={}){
-  const fv=favSet().has(String(x.id));const dn=dropped(x);const isNew=x.first&&x.first>=new Date(Date.now()+9*36e5-864e5).toISOString().slice(0,10);
-  const fit=fitOf(x);
-  return`<button class="p" data-open="${esc(x.id)}" data-src="${opt.src||'deal'}">
+function pcard(x){
+  const fv=favSet().has(String(x.id)),dn=dropped(x),isNew=x.first&&x.first>=daysAgo(1),fi=fitInfo(x);
+  return`<button class="p" data-open="${esc(x.id)}">
     <div class="ph">${x.img?`<img loading="lazy" src="${esc(x.img)}" alt="">`:''}
-      <div class="tags">${isNew?'<span class="tag new">NEW</span>':''}${dn?'<span class="tag down">↓ 가격내림</span>':''}${fit==='실측 맞음'?'<span class="tag fit">실측 맞음</span>':''}</div>
-      <span class="heart" data-fav="${esc(x.id)}">${HEART(fv)}</span></div>
-    <div class="br">${esc(brandOf(x)||'')}</div>
-    <div class="nm">${esc(x.t)}</div>
+      <div class="tags">${isNew?'<span class="tag new">NEW</span>':''}${dn?'<span class="tag down">↓ 가격내림</span>':''}${fi.k==='ok'?'<span class="tag fit">실측 일치</span>':fi.k==='roomy'?'<span class="tag">여유핏</span>':''}</div>
+      <span class="heart" data-fav="${esc(x.id)}" role="button" aria-label="찜">${HEART(fv)}</span></div>
+    <div class="br">${esc(brandOf(x))}</div><div class="nm">${esc(x.t)}</div>
     <div class="pr">${dn?`<span class="off">${Math.round((1-x.p/dn)*100)}%</span>`:''}${won(x.p)}${dn?`<s>${won(dn)}</s>`:''}</div>
-    <div class="meta">${esc(x.sz||'')} · ${COND[x.c]||''}${x.lk?` · ♥${x.lk}`:''}</div>
-  </button>`;
+    <div class="meta">${esc(x.sz||'')} · ${COND[x.c]||''}${['part','unk','big','small'].includes(fi.k)?' · '+fi.label:''}</div></button>`;
 }
-function allListings(){
-  const m=new Map();const w=S.watch||{};
-  (w.deals||[]).forEach(x=>m.set(String(x.id),x));
-  Object.values(w.wish||{}).forEach(l=>l.forEach(x=>m.set(String(x.id),x)));
-  Object.values(w.favs||{}).forEach(x=>{if(!m.has(String(x.id)))m.set(String(x.id),x)});
-  return m;
-}
+function allListings(){const m=new Map(),w=S.watch||{};
+  (w.deals||[]).forEach(x=>m.set(String(x.id),x));Object.values(w.wish||{}).forEach(l=>l.forEach(x=>m.set(String(x.id),x)));
+  Object.values(w.favs||{}).forEach(x=>{if(!m.has(String(x.id)))m.set(String(x.id),x)});return m}
 
-/* ---------- SHOP ---------- */
+/* ---------- 매물 ---------- */
 function vShop(){
   const w=S.watch;if(!w)return emptyConn();
-  const hd=hidden();
-  const alerts=(w.alerts||[]).slice(0,3);
+  const hd=hidden();const alerts=(w.alerts||[]).slice(0,3);
   let deals=(w.deals||[]).filter(x=>!hd.has(String(x.id)));
   const kd=S.f.kd;if(kd!=='all')deals=deals.filter(x=>x.kd===kd);
+  if(S.f.fitOnly)deals=deals.filter(x=>['ok','roomy'].includes(fitInfo(x).k));
   const so=S.f.sort;deals=[...deals].sort(so==='price'?(a,b)=>a.p-b.p:so==='new'?(a,b)=>(b.first||'').localeCompare(a.first||'')||(b.at||'').localeCompare(a.at||''):(a,b)=>a.score-b.score);
   const wishRows=(S.cfg?.wish||[]).filter(x=>x.state==='wait').map(wi=>{const l=(w.wish?.[wi.id]||[]).filter(x=>!hd.has(String(x.id)));return l.length?{wi,l}:null}).filter(Boolean);
   return`
   ${alerts.length?`<section><div class="eyebrow">NOTICE</div>${alerts.map(a=>`<div class="alert"><span class="d">${esc(a.d.slice(5,10).replace('-','/'))}</span><span>${esc(a.t.replace(/ fruitsfamily\.com\S+/,''))}</span></div>`).join('')}</section>`:''}
-  <section>
-    <div class="eyebrow">TODAY'S PICK</div>
+  <section><div class="eyebrow">TODAY'S PICK</div>
     <div class="sh"><h2>이게 왜 이 가격?</h2><span class="more">${deals.length}개</span></div>
-    <div class="chips">${['all','아우터','셔츠','스웻','티'].map(k=>`<button class="chip ${kd===k?'on':''}" data-kd="${k}">${k==='all'?'전체':KD[k]}</button>`).join('')}</div>
+    <div class="chips">${['all','아우터','셔츠','스웻','티'].map(k=>`<button class="chip ${kd===k?'on':''}" data-kd="${k}">${k==='all'?'전체':KDN[k]}</button>`).join('')}<button class="chip tg ${S.f.fitOnly?'on':''}" data-fitonly>실측 맞는 것만</button></div>
     <div class="sortbar"><span>내 사이즈 · 아메카지 · 상태 좋은 것만</span>
-      <select id="sort"><option value="score" ${so==='score'?'selected':''}>가성비순</option><option value="price" ${so==='price'?'selected':''}>낮은 가격순</option><option value="new" ${so==='new'?'selected':''}>새로 발견순</option></select></div>
-    ${deals.length?`<div class="grid">${deals.map(x=>pcard(x)).join('')}</div>`:'<div class="empty">조건에 맞는 매물이 없어요</div>'}
-  </section>
-  ${wishRows.map(({wi,l})=>`<section><div class="eyebrow">WISH MATCH</div><div class="sh"><h2>${esc(wi.name)}</h2><span class="more">${wi.usedOk===false?'중고 비선호 · 참고만':'목표 '+man(wi.target)}</span></div>
-    <div class="hs">${l.map(x=>pcard(x,{src:'wish'})).join('')}</div></section>`).join('')}
-  <section><p class="note">후르츠패밀리 매물을 매일 아침·저녁 자동으로 훑어요. 가성비순 = 품목별 기준가 대비 판매가가 낮은 순서.</p></section>`;
+      <select id="sort" aria-label="정렬"><option value="score" ${so==='score'?'selected':''}>가성비순</option><option value="price" ${so==='price'?'selected':''}>낮은 가격순</option><option value="new" ${so==='new'?'selected':''}>새로 발견순</option></select></div>
+    ${deals.length?`<div class="grid">${deals.map(pcard).join('')}</div>`:'<div class="empty">조건에 맞는 매물이 없어요</div>'}</section>
+  ${wishRows.map(({wi,l})=>`<section><div class="eyebrow">WISH MATCH</div><div class="sh"><h2>${esc(wi.name)}</h2><span class="more">${wi.usedOk===false?'중고 비선호 · 참고만':'목표 '+won(wi.target)}</span></div>
+    <div class="hs">${l.map(pcard).join('')}</div></section>`).join('')}
+  <section><p class="note">후르츠패밀리 매물을 매일 아침(07:40)·저녁(19:40) 자동으로 훑어요. 가성비순 = 품목별 기준가 대비 판매가가 낮은 순서. 실측 일치 = 어깨·가슴 둘 다 내 기준 안.${hd.size?` 숨긴 매물 ${hd.size}개는 내 정보에서 되돌릴 수 있어요.`:''}</p></section>`;
 }
 function emptyConn(){return`<section><div class="empty">불러오는 중이에요…</div></section>`}
 
 /* ---------- 매물 상세 ---------- */
 function openListing(id){
   const x=allListings().get(String(id));if(!x)return;
-  const sz=S.cfg?.sizes||{};const ms=x.ms||{};const fv=favSet().has(String(x.id));const h=x.hist||[];
+  const sz=S.cfg?.sizes||{},ms=x.ms||{},fv=favSet().has(String(x.id)),h=x.hist||[],fi=fitInfo(x);
   const fav=(S.cfg?.favs||[]).find(f=>String(f.fid)===String(x.id));
+  const ty=typeOfTitle(x.t||''),dup=owned(ty);
+  const refs=(S.cfg?.items||[]).filter(i=>i.ms&&(i.ms.sh||i.ms.ch));
+  const pick=refs.find(i=>i.type===ty)||refs.find(i=>i.cat===(x.kd==='아우터'?'아우터':'상의'))||refs[0];
+  const hasMs=ms.sh||ms.ch||ms.len||ms.sl;
   sheet(`${x.img?`<img class="hero" src="${esc(x.img)}" alt="">`:''}<div class="sb">
-    <div class="eyebrow">${esc(brandOf(x))}</div><h3>${esc(x.t)}</h3>
-    <div class="big">${won(x.p)}</div>
-    <dl class="kv"><dt>사이즈</dt><dd>${esc(x.sz)}</dd><dt>상태</dt><dd>${COND[x.c]||esc(x.st||'')}</dd>
+    <div class="eyebrow">${esc(brandOf(x))}</div><h3>${esc(x.t)}</h3><div class="big">${won(x.p)}</div>
+    ${dup.length?`<div class="warn">비슷한 <b>${esc(ty)}</b>을(를) 이미 ${dup.length}벌 가지고 있어요: ${dup.map(i=>esc([i.brand,i.name].filter(Boolean).join(' '))).join(', ')}</div>`:''}
+    <dl class="kv"><dt>사이즈</dt><dd>${esc(x.sz||'-')}${fi.label?` · <span class="${fi.k==='ok'?'pos':fi.k==='big'||fi.k==='small'?'neg':''}">${esc(fi.label)}</span>`:''}</dd><dt>상태</dt><dd>${COND[x.c]||esc(x.st||'')}</dd>
       ${x.at?`<dt>올라온 날</dt><dd>${esc(x.at)} (${dago(x.at)})</dd>`:''}${x.first?`<dt>처음 발견</dt><dd>${esc(x.first)}</dd>`:''}
-      ${h.length>1?`<dt>가격 변화</dt><dd>${h.map(v=>man(v[1])).join(' → ')}</dd>`:''}${x.lk?`<dt>찜</dt><dd>♥ ${x.lk}</dd>`:''}</dl>
-    ${(ms.sh||ms.ch||ms.len||ms.sl)?`<table class="cmp"><tr><th></th><th>어깨</th><th>가슴</th><th>총장</th><th>소매</th></tr>
-      <tr><th>이 옷</th><td>${ms.sh||'-'}</td><td>${ms.ch||'-'}</td><td>${ms.len||'-'}</td><td>${ms.sl||'-'}</td></tr>
-      <tr><th>내 기준</th><td>${(sz.shoulder||[]).join('~')}</td><td>${(sz.chest||[]).join('~')}</td><td>-</td><td>-</td></tr></table>
-      <p class="note">${x.fit==='ok'?'✓ 실측이 내 기준 안이에요.':x.fit==='big'?'품이 커요.':x.fit==='small'?'작을 수 있어요.':''}</p>`:'<p class="note">실측이 안 적혀 있어요. 같은 브랜드 공식 사이즈표로 확인해 볼게요 — 대화창에 물어보세요.</p>'}
+      ${h.length>1?`<dt>가격 변화</dt><dd>${h.map(v=>won(v[1])).join(' → ')}</dd>`:''}${x.lk?`<dt>찜</dt><dd>♥ ${x.lk}</dd>`:''}</dl>
+    <h4>실측 비교</h4>
+    ${hasMs?`<table class="cmp" id="cmp"></table>
+      ${refs.length?`<label class="f"><span>비교할 내 옷</span><select id="cmp-ref"><option value="">내 기준 범위</option>${refs.map(i=>`<option value="${esc(i.id)}" ${pick&&pick.id===i.id?'selected':''}>${esc([i.brand,i.name].filter(Boolean).join(' '))}</option>`).join('')}</select></label>`:'<p class="note">옷장의 잘 맞는 옷에 실측(어깨·가슴·총장·소매)을 넣어 두면 그 옷과 cm 단위로 비교해요.</p>'}`
+      :'<p class="note">판매자가 실측을 안 적었어요. 브랜드 공식 사이즈표가 궁금하면 Claude 대화창에 물어보세요.</p>'}
     ${x.desc?`<div class="desc">${esc(x.desc.replace(/ \/ /g,'\n'))}</div>`:''}
-    ${fav?`<p class="note">찜 목표가 ${won(fav.target)} · ${esc(fav.note||'')}</p>`:''}
-    <div style="height:10px"></div>
-    <a class="btn" href="${furl(x.k)}" target="_blank" rel="noopener">후르츠에서 보기</a>
-    <div style="height:8px"></div>
-    <div class="btn2"><button class="btn line" data-favtoggle="${esc(x.id)}">${fv?'찜 해제':'찜하기'}</button><button class="btn line" data-hide="${esc(x.id)}">안 볼래요</button></div>
-  </div>`);
+    ${fav?`<p class="note">찜 목표가 ${won(fav.target)||'-'}${fav.note?' · '+esc(fav.note):''}</p>`:''}
+    <div style="height:12px"></div>
+    <a class="btn" href="${furl(x.k)}" target="_blank" rel="noopener">후르츠에서 보기</a><div style="height:8px"></div>
+    <div class="btn2"><button class="btn line" data-favtoggle="${esc(x.id)}">${fv?'찜 해제':'찜하기'}</button><button class="btn ghost" data-hide="${esc(x.id)}">안 볼래요</button></div></div>`);
+  const draw=()=>{const t=$('#cmp');if(!t)return;const rid=$('#cmp-ref')?.value;const ref=(S.cfg.items||[]).find(i=>i.id===rid);
+    const rows=[['어깨','sh'],['가슴','ch'],['총장','len'],['소매','sl']];
+    if(ref){t.innerHTML=`<tr><th></th><th>내 옷</th><th>이 매물</th><th>차이</th></tr>`+rows.map(([n,k])=>{const a=ref.ms?.[k],b=ms[k];const d=a!=null&&b!=null?+(b-a).toFixed(1):null;
+      return`<tr><td class="l">${n}</td><td>${a??'-'}</td><td>${b??'-'}</td><td class="${d==null?'':Math.abs(d)<=1?'pos':Math.abs(d)>=3?'neg':''}">${d==null?'-':(d>0?'+':'')+d+'cm'}</td></tr>`}).join('')}
+    else{const rg=k=>k==='sh'?(sz.shoulder||[]).join('~'):k==='ch'?(sz.chest||[]).join('~'):'-';
+      t.innerHTML=`<tr><th></th><th>내 기준</th><th>이 매물</th></tr>`+rows.map(([n,k])=>`<tr><td class="l">${n}</td><td>${rg(k)}</td><td>${ms[k]??'-'}</td></tr>`).join('')}};
+  draw();const sel=$('#cmp-ref');if(sel)sel.onchange=draw;
 }
 function toggleFav(id){
-  const x=allListings().get(String(id));const on=favSet().has(String(id));
-  if(on){act({op:'delFav',fid:String(id)},'찜 해제');return}
-  const t=prompt('목표가(원) — 이 가격 이하로 내려오면 알려줘요',x?Math.round(x.p*0.85/5000)*5000:'');
-  if(t===null)return;
-  act({op:'fav',v:{fid:String(id),title:x?.t||'',price0:x?.p||null,target:Number(String(t).replace(/\D/g,''))||null,note:'',added:today()}},'찜했어요 · 다음 갱신부터 가격을 따라가요');
+  const x=allListings().get(String(id));
+  if(favSet().has(String(id))){act({op:'delFav',fid:String(id)},'찜 해제');return}
+  const sug=x?Math.round(x.p*0.85/5000)*5000:'';
+  const t=prompt(`목표가 — 이 가격 이하로 내려오면 알려줘요\n(예: 6.5만, 65000)`,sug?String(sug):'');if(t===null)return;
+  const v=parseWon(t);if(Number.isNaN(v)){toast('가격을 숫자로 넣어 주세요 (예: 6.5만)');return}
+  act({op:'fav',v:{fid:String(id),title:x?.t||'',price0:x?.p||null,target:v,note:'',added:today()}},`찜했어요${v?' · 목표 '+won(v):''}`);
 }
 
-/* ---------- WISH ---------- */
+/* ---------- 살 것 ---------- */
+function gapText(cur,tgt){if(!cur||!tgt)return'';const d=cur-tgt;return d<=0?'<span class="pos">목표 도달!</span>':`목표까지 ${won(d)}`}
 function vWish(){
   const c=S.cfg;if(!c)return emptyConn();const w=S.watch||{};
-  const wait=c.wish.filter(x=>x.state==='wait');const done=c.wish.filter(x=>x.state!=='wait');
-  const favs=c.favs||[];
+  const wait=c.wish.filter(x=>x.state==='wait'),done=c.wish.filter(x=>x.state!=='wait'),favs=c.favs||[];
   return`<section><div class="eyebrow">WISHLIST</div><div class="sh"><h2>살 것</h2><span class="more">${wait.length}개 대기</span></div>
-    <div class="list-card">${wait.map(wi=>{
-      const used=(w.wish?.[wi.id]||[])[0];
-      const gap=wi.newPrice&&wi.target?wi.newPrice-wi.target:null;
-      return`<button class="row" data-wish="${esc(wi.id)}"><div class="thumb">${esc(wi.type||wi.cat||'')}</div>
+    <div class="list-card">${wait.map(wi=>{const used=(w.wish?.[wi.id]||[])[0];const dup=owned(wi.type);
+      return`<button class="row" data-wish="${esc(wi.id)}"><div class="thumb">${iconFor(wi)}</div>
         <div class="tx"><div class="t1">${esc(wi.brand||'')}</div><div class="t2">${esc(wi.name)}</div>
-        <div class="t3">새상품 최저 ${wi.newPrice?won(wi.newPrice):'-'}${wi.newWhere?' · '+esc(wi.newWhere):''}<br>${used?`중고 최저 ${won(used.p)}${wi.usedOk===false?' (중고 비선호)':''}`:'중고 매물 없음'}</div></div>
-        <div class="rt"><div class="t3">목표</div><div class="big">${wi.target?man(wi.target):'-'}</div>${gap!=null?`<div class="t3 ${gap<=0?'pos':''}">${gap<=0?'목표 도달!':man(gap)+' 남음'}</div>`:''}</div></button>`}).join('')||'<div class="empty">살 것이 없어요. ＋로 추가하거나 CLOSET › 빈칸에서 골라요</div>'}</div></section>
+        <div class="t3">새상품 최저 ${wi.newPrice?won(wi.newPrice):'-'}${wi.newWhere?' · '+esc(wi.newWhere):''}<br>${used?`중고 최저 ${won(used.p)}${wi.usedOk===false?' (중고 비선호)':''}`:'중고 매물 없음'}${dup.length?`<br><span class="pill">이미 ${esc(wi.type)} ${dup.length}벌</span>`:''}</div></div>
+        <div class="rt"><div class="t3">목표</div><div class="big">${wi.target?won(wi.target):'-'}</div><div class="t3">${gapText(wi.newPrice,wi.target)}</div></div></button>`}).join('')||'<div class="empty">살 것이 없어요. ＋로 추가하거나 옷장 › 부족한 옷에서 골라요</div>'}</div></section>
   <section><div class="eyebrow">SAVED</div><div class="sh"><h2>찜한 중고</h2><span class="more">${favs.length}개</span></div>
     <div class="list-card">${favs.map(f=>{const x=w.favs?.[String(f.fid)]||{};const p=x.p??f.price0;const sold=x.st&&x.st!=='selling'&&x.st!=='?';const dn=dropped(x);
-      return`<button class="row" data-open="${esc(f.fid)}" data-src="fav"><div class="thumb">${x.img?`<img src="${esc(x.img)}" alt="">`:''}</div>
-        <div class="tx"><div class="t2">${esc(x.t||f.title)}</div><div class="t3">${sold?'<span class="pill red">판매됨</span>':''}${dn?`<span class="pill red">↓ ${man(dn)}→${man(p)}</span>`:''}${esc(f.note||'')}</div></div>
-        <div class="rt"><div class="big">${man(p)}</div><div class="t3 ${p&&f.target&&p<=f.target?'pos':''}">목표 ${man(f.target)}</div></div></button>`}).join('')||'<div class="empty">SHOP에서 ♡를 누르면 여기 모여요</div>'}</div></section>
+      return`<button class="row" data-open="${esc(f.fid)}"><div class="thumb">${x.img?`<img src="${esc(x.img)}" alt="">`:IC.jacket}</div>
+        <div class="tx"><div class="t2">${esc(x.t||f.title)}</div><div class="t3">${sold?'<span class="pill red">판매됨</span>':''}${dn?`<span class="pill red">↓ ${won(dn)} → ${won(p)}</span>`:''}${esc(f.note||'')}</div></div>
+        <div class="rt"><div class="big">${won(p)}</div><div class="t3">목표 ${won(f.target)||'-'}</div><div class="t3">${gapText(p,f.target)}</div></div></button>`}).join('')||'<div class="empty">매물에서 ♡를 누르면 여기 모여요</div>'}</div></section>
   ${(w.watches||[]).length?`<section><div class="eyebrow">WATCH</div><div class="sh"><h2>시계 후보</h2><span class="more">다나와 최저가</span></div>
-    <div class="list-card">${w.watches.map(x=>`<div class="row"><div class="tx"><div class="t1">SEIKO ${esc(x.code)}</div><div class="t2">${esc(x.name)}</div><div class="t3">기록 최저 ${won(x.low)} · ${esc(x.date.slice(5))} ${esc(x.where)}</div></div>
-      <div class="rt"><div class="big">${man(x.price)}</div>${x.target?`<div class="t3 ${x.price<=x.target?'pos':''}">목표 ${man(x.target)}</div>`:''}</div></div>`).join('')}</div></section>`:''}
+    <div class="list-card">${w.watches.map(x=>`<div class="row"><div class="thumb">${IC.acc}</div><div class="tx"><div class="t1">SEIKO ${esc(x.code)}</div><div class="t2">${esc(x.name)}</div><div class="t3">기록 최저 ${won(x.low)} · ${esc(x.date.slice(5))} ${esc(x.where)}</div></div>
+      <div class="rt"><div class="big">${won(x.price)}</div>${x.target?`<div class="t3">목표 ${won(x.target)}</div><div class="t3">${gapText(x.price,x.target)}</div>`:''}</div></div>`).join('')}</div></section>`:''}
   ${done.length?`<section><div class="eyebrow">DONE</div><div class="list-card">${done.map(wi=>`<button class="row" data-wish="${esc(wi.id)}"><div class="tx"><div class="t2">${esc(wi.name)}</div><div class="t3">${wi.state==='bought'?'샀어요':'접었어요'}</div></div></button>`).join('')}</div></section>`:''}
   <button class="fab" data-newwish>＋ 살 것</button>`;
 }
+function priceField(id,label,val){return`<label class="f"><span>${label}</span><input id="${id}" inputmode="decimal" value="${esc(val??'')}" placeholder="예: 12.5만"><div class="hint" id="${id}-h"></div></label>`}
+function bindPrice(id){const el=$('#'+id);if(!el)return;const h=$('#'+id+'-h');const f=()=>{const v=parseWon(el.value);h.className='hint'+(Number.isNaN(v)?' bad':'');h.textContent=el.value.trim()===''?'':Number.isNaN(v)?'숫자로 넣어 주세요 (예: 12.5만, 125000)':'= '+won(v)};el.oninput=f;f()}
+function readPrices(ids){const out={};for(const id of ids){const el=$('#'+id);if(!el)continue;const v=parseWon(el.value);if(Number.isNaN(v)){toast('가격 칸을 확인해 주세요');el.focus();return null}out[id]=v}return out}
 function wishForm(wi={}){
-  const c=S.cfg;const cats=Object.keys(c.types||{});
+  const c=S.cfg,cats=Object.keys(c.types||{});
   sheet(`<div class="sb"><h3>${wi.id?'살 것 수정':'살 것 추가'}</h3>
     <div class="f2"><label class="f"><span>분류</span><select id="w-cat">${cats.map(k=>`<option ${wi.cat===k?'selected':''}>${k}</option>`).join('')}</select></label>
     <label class="f"><span>종류</span><input id="w-type" value="${esc(wi.type||'')}" list="types"></label></div>
     <datalist id="types">${Object.values(c.types||{}).flat().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+    <div id="w-dup"></div>
     <label class="f"><span>브랜드</span><input id="w-brand" value="${esc(wi.brand||'')}"></label>
     <label class="f"><span>이름</span><input id="w-name" value="${esc(wi.name||'')}" placeholder="예: 덱자켓 N-1"></label>
-    <div class="f2"><label class="f"><span>목표가(원)</span><input id="w-target" inputmode="numeric" value="${esc(wi.target||'')}"></label>
-    <label class="f"><span>사이즈</span><input id="w-size" value="${esc(wi.size||'')}"></label></div>
-    <div class="f2"><label class="f"><span>새상품 최저가</span><input id="w-np" inputmode="numeric" value="${esc(wi.newPrice||'')}"></label>
-    <label class="f"><span>어디서</span><input id="w-nw" value="${esc(wi.newWhere||'')}"></label></div>
+    <div class="f2">${priceField('w-target','목표가',wi.target)}<label class="f"><span>사이즈</span><input id="w-size" value="${esc(wi.size||'')}"></label></div>
+    <div class="f2">${priceField('w-np','새상품 최저가',wi.newPrice)}<label class="f"><span>어디서</span><input id="w-nw" value="${esc(wi.newWhere||'')}"></label></div>
     <label class="f"><span>링크</span><input id="w-url" value="${esc(wi.newUrl||'')}" placeholder="https://"></label>
     <label class="f"><span>후르츠 검색어 (쉼표로 여러 개)</span><input id="w-q" value="${esc((wi.q||[]).join(', '))}" placeholder="예: 버즈릭슨 덱자켓, 웨어하우스 덱"></label>
+    <label class="f"><span>꼭 들어갈 단어 (하나라도, 쉼표)</span><input id="w-must" value="${esc((wi.must||[]).join(', '))}" placeholder="예: 독일군, 1700"></label>
     <label class="f"><span><input type="checkbox" id="w-used" ${wi.usedOk===false?'':'checked'} style="width:auto;margin-right:6px">중고도 살래요 (중고 알림 받기)</span></label>
     <label class="f"><span>메모</span><textarea id="w-note">${esc(wi.note||'')}</textarea></label>
     ${wi.newUrl?`<a class="btn line" href="${esc(wi.newUrl)}" target="_blank" rel="noopener">최저가 페이지 열기</a><div style="height:8px"></div>`:''}
     <button class="btn" id="w-save">저장</button>
     ${wi.id&&wi.state==='wait'?`<div style="height:8px"></div><div class="btn2"><button class="btn line" id="w-buy">샀어요 → 옷장</button><button class="btn line" id="w-drop">접을래요</button></div>`:''}
-    ${wi.id?`<div style="height:8px"></div><button class="btn line" id="w-del" style="border-color:var(--line);color:var(--ink3)">삭제</button>`:''}
-  </div>`);
-  const num=v=>Number(String(v).replace(/\D/g,''))||null;
-  const val=()=>({id:wi.id||'w'+Date.now().toString(36),cat:$('#w-cat').value,type:$('#w-type').value.trim(),brand:$('#w-brand').value.trim(),name:$('#w-name').value.trim()||'이름 없음',
-    target:num($('#w-target').value),size:$('#w-size').value.trim(),newPrice:num($('#w-np').value),newWhere:$('#w-nw').value.trim(),newUrl:$('#w-url').value.trim(),
-    q:$('#w-q').value.split(',').map(s=>s.trim()).filter(Boolean),usedOk:$('#w-used').checked,note:$('#w-note').value.trim(),state:wi.state||'wait',added:wi.added||today()});
-  $('#w-save').onclick=()=>{act({op:'wish',v:val()},'저장했어요');closeSheet()};
-  $('#w-buy')&&($('#w-buy').onclick=()=>{const v=val();const p=prompt('얼마에 샀어요? (원)',v.newPrice||'');if(p===null)return;
-    act({op:'wish',v:{...v,state:'bought'}});act({op:'item',v:{id:'i'+Date.now().toString(36),cat:v.cat,type:v.type,brand:v.brand,name:v.name,size:v.size,price:num(p),date:today(),where:v.newWhere}},'옷장에 넣었어요');closeSheet()});
-  $('#w-drop')&&($('#w-drop').onclick=()=>{act({op:'wish',v:{...val(),state:'drop'}},'접었어요');closeSheet()});
+    ${wi.id?`<div style="height:8px"></div><button class="btn ghost" id="w-del">삭제</button>`:''}</div>`);
+  bindPrice('w-target');bindPrice('w-np');
+  const dupf=()=>{const tv=$('#w-type').value.trim();const d=owned(tv);$('#w-dup').innerHTML=d.length?`<div class="warn">이미 ${esc(tv)} ${d.length}벌: ${d.map(i=>esc([i.brand,i.name].filter(Boolean).join(' '))).join(', ')}</div>`:''};$('#w-type').oninput=dupf;dupf();
+  const val=()=>{const pr=readPrices(['w-target','w-np']);if(!pr)return null;const sp=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+    return{id:wi.id||'w'+oid(),cat:$('#w-cat').value,type:$('#w-type').value.trim(),brand:$('#w-brand').value.trim(),name:$('#w-name').value.trim()||'이름 없음',
+    target:pr['w-target'],size:$('#w-size').value.trim(),newPrice:pr['w-np'],newWhere:$('#w-nw').value.trim(),newUrl:$('#w-url').value.trim(),
+    q:sp($('#w-q').value),must:sp($('#w-must').value),usedOk:$('#w-used').checked,note:$('#w-note').value.trim(),state:wi.state||'wait',added:wi.added||today()}};
+  $('#w-save').onclick=()=>{const v=val();if(!v)return;act({op:'wish',v},'저장했어요');closeSheet()};
+  $('#w-buy')&&($('#w-buy').onclick=()=>{const v=val();if(!v)return;const p=prompt('얼마에 샀어요? (예: 12.5만)',v.newPrice?String(v.newPrice):'');if(p===null)return;const pv=parseWon(p);if(Number.isNaN(pv)){toast('가격을 숫자로 넣어 주세요');return}
+    act({op:'wish',v:{...v,state:'bought'}});act({op:'item',v:{id:'i'+oid(),cat:v.cat,type:v.type,brand:v.brand,name:v.name,size:v.size,price:pv,date:today(),where:v.newWhere,state:'have'}},'옷장에 넣었어요');closeSheet()});
+  $('#w-drop')&&($('#w-drop').onclick=()=>{const v=val();if(!v)return;act({op:'wish',v:{...v,state:'drop'}},'접었어요');closeSheet()});
   $('#w-del')&&($('#w-del').onclick=()=>{if(confirm('삭제할까요?')){act({op:'delWish',id:wi.id},'삭제했어요');closeSheet()}});
 }
 
-/* ---------- CLOSET ---------- */
+/* ---------- 옷장 ---------- */
+const STATE={have:'보유',selling:'판매중',sold:'판매완료'};
 function vCloset(){
   const c=S.cfg;if(!c)return emptyConn();
-  const items=c.items||[];const cats=Object.keys(c.types||{});
-  const spent=items.reduce((s,x)=>s+(Number(x.price)||0),0);
-  const gaps=cats.flatMap(k=>(c.types[k]||[]).filter(t=>!c.skipTypes.includes(t)&&!items.some(x=>x.type===t)));
-  const v=S.cl.view;
-  let body='';
+  const all=c.items||[],have=all.filter(x=>(x.state||'have')==='have'),cats=Object.keys(c.types||{});
+  const priced=have.filter(x=>Number(x.price)>0),spent=priced.reduce((s,x)=>s+Number(x.price),0);
+  const gaps=cats.flatMap(k=>(c.types[k]||[]).filter(t=>!c.skipTypes.includes(t)&&!have.some(x=>x.type===t)));
+  const v=S.cl.view;let body='';
   if(v==='items'){
-    const f=S.cl.cat;const list=items.filter(x=>f==='all'||x.cat===f);
-    body=`<div class="chips">${['all',...cats].map(k=>`<button class="chip ${f===k?'on':''}" data-cat="${k}">${k==='all'?'전체':k} ${k==='all'?items.length:items.filter(x=>x.cat===k).length}</button>`).join('')}</div>
-      <div class="grid">${list.map(x=>`<button class="p" data-item="${esc(x.id)}"><div class="tile c-${esc(x.cat)}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span class="ty">${esc(x.type||x.cat)}</span><div class="bn">${esc(x.brand||'')}</div><div class="nn">${esc(x.name)}</div></div>
-        <div class="meta">${[x.size,x.price?man(x.price):'',x.date?x.date.slice(0,7):''].filter(Boolean).map(esc).join(' · ')}</div></button>`).join('')}</div>
+    const f=S.cl.cat,q=S.cl.q.trim().toLowerCase();
+    let list=have.filter(x=>f==='all'||x.cat===f).filter(x=>!q||[x.brand,x.name,x.type,x.color,x.note,x.size,x.season].join(' ').toLowerCase().includes(q));
+    const so=S.cl.sort;list=[...list].sort(so==='price'?(a,b)=>(b.price||0)-(a.price||0):so==='brand'?(a,b)=>(a.brand||'힣').localeCompare(b.brand||'힣'):(a,b)=>(b.date||'').localeCompare(a.date||''));
+    const mode=S.cl.mode;
+    body=`<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cl-q" placeholder="브랜드·이름·색상·메모로 찾기" value="${esc(S.cl.q)}"></div>
+      <div class="chips">${['all',...cats].map(k=>`<button class="chip ${f===k?'on':''}" data-cat="${k}">${k==='all'?'전체':k} ${k==='all'?have.length:have.filter(x=>x.cat===k).length}</button>`).join('')}</div>
+      <div class="tools"><select id="cl-sort" aria-label="정렬"><option value="recent" ${so==='recent'?'selected':''}>최근 구매순</option><option value="price" ${so==='price'?'selected':''}>구매가 높은순</option><option value="brand" ${so==='brand'?'selected':''}>브랜드순</option></select>
+        <div class="vt"><button class="${mode==='list'?'on':''}" data-clmode="list">목록</button><button class="${mode==='grid'?'on':''}" data-clmode="grid">사진</button></div></div>
+      <div id="cl-list">${closetList(list,mode)}</div>
       <button class="fab" data-newitem>＋ 옷 추가</button>`;
+  }else if(v==='gaps'){
+    body=`<p class="note" style="margin-bottom:6px">아메카지 기본 옷장 기준이에요. 필요 없는 건 빼 두면 다시 안 떠요.</p>`+cats.map(k=>`<div class="eyebrow" style="margin-top:16px">${k}</div>${(c.types[k]||[]).map(t=>{const n=have.filter(x=>x.type===t).length;const sk=c.skipTypes.includes(t);const inW=(c.wish||[]).some(w=>w.type===t&&w.state==='wait');
+      return`<div class="gap ${n?'':sk?'skip':'zero'}"><span class="n">${esc(t)}</span><span class="c">${n?n+'벌':sk?'필요 없음':inW?'살 것에 있음':'부족'}</span>
+        ${!n&&!sk&&!inW?`<button class="sbtn dark" data-gapwish="${esc(k)}|${esc(t)}">살 것에 넣기</button><button class="sbtn" data-skip="${esc(t)}">필요 없음</button>`:''}${sk?`<button class="sbtn" data-unskip="${esc(t)}">되돌리기</button>`:''}</div>`}).join('')}`).join('');
   }else{
-    body=cats.map(k=>`<div class="eyebrow" style="margin-top:14px">${k}</div>${(c.types[k]||[]).map(t=>{const n=items.filter(x=>x.type===t).length;const sk=c.skipTypes.includes(t);const inW=(c.wish||[]).some(w=>w.type===t&&w.state==='wait');
-      return`<div class="gap ${n?'':sk?'skip':'zero'}"><span class="n">${esc(t)}</span><span class="c">${n?n+'벌':sk?'필요 없음':inW?'살 것에 있음':'빈칸'}</span>
-        ${!n&&!sk&&!inW?`<button class="sbtn dark" data-gapwish="${esc(k)}|${esc(t)}">살 것에</button><button class="sbtn" data-skip="${esc(t)}">필요 없음</button>`:''}${sk?`<button class="sbtn" data-unskip="${esc(t)}">되돌리기</button>`:''}</div>`}).join('')}`).join('');
+    const sell=all.filter(x=>x.state==='selling'||x.state==='sold');
+    const net=x=>(Number(x.soldPrice)||0)-(Number(x.fee)||0);
+    const got=sell.filter(x=>x.state==='sold').reduce((s,x)=>s+net(x),0);
+    body=`<p class="note" style="margin-bottom:10px">옷을 눌러 상태를 ‘판매중·판매완료’로 바꾸면 여기 모여요. 회수금 = 판 가격 − 수수료·배송비.</p>
+      ${sell.length?`<div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><b>${sell.filter(x=>x.state==='selling').length}</b><span>판매중</span></div><div><b>${got?man(got):'-'}</b><span>회수금</span></div></div>
+      <div class="list-card">${sell.map(x=>`<button class="row" data-item="${esc(x.id)}"><div class="thumb" data-photo="${esc(x.id)}">${iconFor(x)}</div><div class="tx"><div class="t1">${esc(x.brand||'')}</div><div class="t2">${esc(x.name)}</div>
+        <div class="t3"><span class="pill ${x.state==='sold'?'dark':''}">${STATE[x.state]}</span>산 값 ${won(x.price)||'-'}${x.state==='selling'?` · 희망 ${won(x.askPrice)||'-'}`:''}</div></div>
+        <div class="rt">${x.state==='sold'?`<div class="big">${won(net(x))}</div><div class="t3 ${net(x)-(x.price||0)>=0?'pos':'neg'}">${x.price?(net(x)-x.price>=0?'+':'')+won(net(x)-x.price):''}</div>`:''}</div></button>`).join('')}</div>`:'<div class="empty">판매 중인 옷이 없어요</div>'}`;
   }
   return`<section><div class="eyebrow">MY CLOSET</div>
-    <div class="stats"><div><b>${items.length}</b><span>보유</span></div><div><b>${gaps.length}</b><span>빈칸</span></div><div><b>${spent?man(spent):'-'}</b><span>기록된 금액</span></div></div>
-    <div class="seg"><button class="${v==='items'?'on':''}" data-view="items">옷</button><button class="${v==='gaps'?'on':''}" data-view="gaps">빈칸 ${gaps.length?`<span class="pill red">${gaps.length}</span>`:''}</button></div>
+    <div class="stats"><div><b>${have.length}</b><span>보유</span></div><div><b>${gaps.length}</b><span>부족한 옷</span></div><div><b>${spent?man(spent):'-'}</b><span>구매금액 · ${priced.length}/${have.length}개 입력</span></div></div>
+    <div class="seg"><button class="${v==='items'?'on':''}" data-view="items">옷</button><button class="${v==='gaps'?'on':''}" data-view="gaps">부족한 옷 ${gaps.length?`<span class="pill red">${gaps.length}</span>`:''}</button><button class="${v==='sell'?'on':''}" data-view="sell">판매</button></div>
     ${body}</section>`;
 }
+function closetList(list,mode){
+  if(!list.length)return'<div class="empty">찾는 옷이 없어요</div>';
+  if(mode==='grid')return`<div class="grid">${list.map(x=>`<button class="p" data-item="${esc(x.id)}"><div class="tile" data-photo="${esc(x.id)}">${iconFor(x)}</div>
+    <div class="br">${esc(x.brand||x.type||'')}</div><div class="nm">${esc(x.name)}</div><div class="meta">${[x.size,x.price?man(x.price):''].filter(Boolean).map(esc).join(' · ')}</div></button>`).join('')}</div>`;
+  return`<div class="list-card">${list.map(x=>`<button class="row" data-item="${esc(x.id)}"><div class="thumb" data-photo="${esc(x.id)}">${iconFor(x)}</div>
+    <div class="tx"><div class="t1">${esc(x.brand||'')}</div><div class="t2">${esc(x.name)}</div><div class="t3">${[x.type,x.size,x.color,x.date?x.date.slice(0,7):''].filter(Boolean).map(esc).join(' · ')}</div></div>
+    <div class="rt">${x.price?`<div class="big" style="font-size:14.5px">${won(x.price)}</div>`:''}${x.ms&&(x.ms.sh||x.ms.ch)?'<div class="t3">실측 있음</div>':''}</div></button>`).join('')}</div>`;
+}
 function itemForm(it={}){
-  const c=S.cfg;const cats=Object.keys(c.types||{});
+  const c=S.cfg,cats=Object.keys(c.types||{}),ms=it.ms||{},st=it.state||'have';
   sheet(`<div class="sb"><h3>${it.id?'옷 수정':'옷 추가'}</h3>
+    <div class="photo"><div class="thumb" id="i-ph" ${it.id?`data-photo="${esc(it.id)}"`:''}>${iconFor(it)}</div>
+      <div><label class="sbtn dark" style="display:inline-block">사진 찍기·고르기<input type="file" accept="image/*" id="i-file" hidden></label>
+      <p class="note" style="margin-top:6px">사진은 이 폰에만 저장돼요</p></div></div>
     <div class="f2"><label class="f"><span>분류</span><select id="i-cat">${cats.map(k=>`<option ${it.cat===k?'selected':''}>${k}</option>`).join('')}</select></label>
     <label class="f"><span>종류</span><select id="i-type"></select></label></div>
+    <div id="i-dup"></div>
     <label class="f"><span>브랜드</span><input id="i-brand" value="${esc(it.brand||'')}"></label>
     <label class="f"><span>이름</span><input id="i-name" value="${esc(it.name||'')}"></label>
-    <div class="f2"><label class="f"><span>사이즈</span><input id="i-size" value="${esc(it.size||'')}"></label>
-    <label class="f"><span>산 가격(원)</span><input id="i-price" inputmode="numeric" value="${esc(it.price||'')}"></label></div>
-    <div class="f2"><label class="f"><span>산 날</span><input id="i-date" value="${esc(it.date||'')}" placeholder="2026-12"></label>
-    <label class="f"><span>어디서</span><input id="i-where" value="${esc(it.where||'')}"></label></div>
-    <label class="f"><span>사진 주소(선택)</span><input id="i-img" value="${esc(it.img||'')}" placeholder="https://"></label>
+    <div class="f2"><label class="f"><span>사이즈</span><input id="i-size" value="${esc(it.size||'')}"></label><label class="f"><span>색상</span><input id="i-color" value="${esc(it.color||'')}"></label></div>
+    <div class="f2">${priceField('i-price','산 가격',it.price)}<label class="f"><span>계절</span><select id="i-season">${['','사계절','봄·가을','여름','겨울'].map(s=>`<option ${(it.season||'')===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+    <div class="f2"><label class="f"><span>산 날</span><input id="i-date" value="${esc(it.date||'')}" placeholder="2026-12"></label><label class="f"><span>어디서</span><input id="i-where" value="${esc(it.where||'')}"></label></div>
+    <h4>실측 (cm, 아는 것만)</h4>
+    <div class="f4">${[['sh','어깨'],['ch','가슴'],['len','총장'],['sl','소매']].map(([k,n])=>`<label class="f"><span>${n}</span><input id="i-ms-${k}" inputmode="decimal" value="${esc(ms[k]??'')}"></label>`).join('')}</div>
+    <p class="note" style="margin:-4px 0 12px">잘 맞는 옷에 넣어 두면 매물과 cm 단위로 비교돼요</p>
+    <h4>상태</h4>
+    <label class="f"><select id="i-state" aria-label="상태">${Object.entries(STATE).map(([k,n])=>`<option value="${k}" ${st===k?'selected':''}>${n}</option>`).join('')}</select></label>
+    <div id="i-sell"></div>
     <label class="f"><span>메모</span><textarea id="i-note">${esc(it.note||'')}</textarea></label>
     <button class="btn" id="i-save">저장</button>
-    ${it.id?`<div style="height:8px"></div><button class="btn line" id="i-del" style="border-color:var(--line);color:var(--ink3)">옷장에서 빼기</button>`:''}</div>`);
-  const fill=()=>{const k=$('#i-cat').value;$('#i-type').innerHTML=(c.types[k]||[]).map(t=>`<option ${it.type===t?'selected':''}>${esc(t)}</option>`).join('')+'<option value="">기타</option>'};
-  fill();$('#i-cat').onchange=fill;
-  $('#i-save').onclick=()=>{act({op:'item',v:{id:it.id||'i'+Date.now().toString(36),cat:$('#i-cat').value,type:$('#i-type').value,brand:$('#i-brand').value.trim(),name:$('#i-name').value.trim()||'이름 없음',
-    size:$('#i-size').value.trim(),price:Number($('#i-price').value.replace(/\D/g,''))||null,date:$('#i-date').value.trim(),where:$('#i-where').value.trim(),img:$('#i-img').value.trim(),note:$('#i-note').value.trim()}},'저장했어요');closeSheet()};
-  $('#i-del')&&($('#i-del').onclick=()=>{if(confirm('옷장에서 뺄까요?')){act({op:'delItem',id:it.id},'뺐어요');closeSheet()}});
+    ${it.id?`<div style="height:8px"></div><button class="btn ghost" id="i-del">옷장에서 빼기</button>`:''}</div>`);
+  fillPhotos();bindPrice('i-price');
+  const dupf=()=>{if(it.id){$('#i-dup').innerHTML='';return}const tv=$('#i-type').value;const d=owned(tv);$('#i-dup').innerHTML=d.length?`<div class="warn">이미 ${esc(tv)} ${d.length}벌: ${d.map(i=>esc([i.brand,i.name].filter(Boolean).join(' '))).join(', ')}</div>`:''};
+  const fill=()=>{const k=$('#i-cat').value;$('#i-type').innerHTML=(c.types[k]||[]).map(t=>`<option ${it.type===t?'selected':''}>${esc(t)}</option>`).join('')+`<option value="" ${it.type===''?'selected':''}>기타</option>`;dupf()};fill();$('#i-cat').onchange=fill;$('#i-type').onchange=dupf;
+  const sellf=()=>{const s=$('#i-state').value;$('#i-sell').innerHTML=s==='have'?'':`<div class="f2">${priceField('i-ask','판매 희망가',it.askPrice)}${s==='sold'?priceField('i-sold','판 가격',it.soldPrice):'<div></div>'}</div>${s==='sold'?priceField('i-fee','수수료·배송비',it.fee):''}`;bindPrice('i-ask');bindPrice('i-sold');bindPrice('i-fee')};$('#i-state').onchange=sellf;sellf();
+  let newImg=null;$('#i-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{newImg=await shrink(f);$('#i-ph').innerHTML=`<img src="${URL.createObjectURL(newImg)}" alt="">`}catch(err){toast('사진을 못 읽었어요')}};
+  $('#i-save').onclick=async()=>{
+    const pr=readPrices(['i-price','i-ask','i-sold','i-fee']);if(!pr)return;
+    const m={};for(const k of['sh','ch','len','sl']){const s=$('#i-ms-'+k).value.trim();if(!s)continue;const n=Number(s);if(!isFinite(n)||n<10||n>150){toast('실측은 cm 숫자로 넣어 주세요 (10~150)');$('#i-ms-'+k).focus();return}m[k]=n}
+    const id=it.id||'i'+oid();const s=$('#i-state').value;
+    const v={id,cat:$('#i-cat').value,type:$('#i-type').value,brand:$('#i-brand').value.trim(),name:$('#i-name').value.trim()||'이름 없음',size:$('#i-size').value.trim(),color:$('#i-color').value.trim(),
+      price:pr['i-price'],season:$('#i-season').value,date:$('#i-date').value.trim(),where:$('#i-where').value.trim(),ms:m,state:s,note:$('#i-note').value.trim(),
+      askPrice:'i-ask' in pr?pr['i-ask']:(it.askPrice??null),soldPrice:'i-sold' in pr?pr['i-sold']:(it.soldPrice??null),fee:'i-fee' in pr?pr['i-fee']:(it.fee??null)};
+    if(newImg){try{await IDB.put(id,newImg)}catch(e){toast('사진 저장 실패')}}
+    act({op:'item',v},'저장했어요');closeSheet()};
+  $('#i-del')&&($('#i-del').onclick=()=>{if(confirm('옷장에서 뺄까요? (판 옷이면 상태를 ‘판매완료’로 바꾸는 게 좋아요)')){act({op:'delItem',id:it.id},'뺐어요');IDB.del(it.id);closeSheet()}});
 }
 
-/* ---------- MY ---------- */
+/* ---------- 내 정보 ---------- */
 function vMy(){
-  const c=S.cfg;const sz=c?.sizes||{};const w=S.watch||{};
-  return`<section><div class="eyebrow">MY SIZE</div><div class="sh"><h2>내 사이즈</h2>${c?'<button class="more" data-editsize>수정</button>':''}</div>
-    <dl class="kv"><dt>상의</dt><dd>${esc(sz.top||'-')}</dd><dt>실측 기준</dt><dd>어깨 ${(sz.shoulder||[]).join('~')} · 가슴단면 ${(sz.chest||[]).join('~')}</dd>
+  const c=S.cfg,sz=c?.sizes||{},w=S.watch||{},hd=[...hidden()];const L=allListings();
+  return`<section><div class="eyebrow">MY SIZE</div><div class="sh"><h2>내 사이즈</h2>${c?'<button class="sbtn" data-editsize>수정</button>':''}</div>
+    <dl class="kv"><dt>상의</dt><dd>${esc(sz.top||'-')}</dd><dt>실측 기준</dt><dd>어깨 ${(sz.shoulder||[]).join('~')} · 가슴단면 ${(sz.chest||[]).join('~')} cm</dd>
       <dt>하의</dt><dd>${esc(sz.waist||'-')}</dd><dt>신발</dt><dd>${esc(sz.shoe||'-')}</dd><dt>참고</dt><dd>${esc(sz.note||'')}</dd></dl></section>
+  ${!token()?`<section><div class="eyebrow">CHANGES</div><div class="sh"><h2>바꾼 것 보내기</h2><span class="more">${S.q.length}건</span></div>
+    <p class="note" style="margin-bottom:10px">${S.q.length?'찜·옷 추가 같은 변경이 이 폰에 있어요. 복사해서 Claude 대화창에 붙여 넣으면 옷장에 저장해요. <b>저장되면 다음에 열 때 자동으로 사라져요</b> — 직접 지울 필요 없어요.':'보낼 변경이 없어요. 폰에서 바꾼 건 여기 모였다가, 저장되면 자동으로 사라져요.'}</p>
+    <button class="btn" id="q-copy" ${S.q.length?'':'disabled'}>복사하기</button></section>`:''}
+  ${hd.length?`<section><div class="eyebrow">HIDDEN</div><div class="sh"><h2>숨긴 매물</h2><button class="sbtn" data-unhideall>모두 되돌리기</button></div>
+    <div class="list-card">${hd.map(id=>{const x=L.get(id);return`<div class="row"><div class="tx"><div class="t2">${esc(x?.t||'매물 '+id)}</div>${x?`<div class="t3">${won(x.p)}</div>`:''}</div><button class="sbtn" data-unhide="${esc(id)}">되돌리기</button></div>`}).join('')}</div></section>`:''}
   <section><div class="eyebrow">NOTICE</div><div class="sh"><h2>알림 기록</h2></div>
     ${(w.alerts||[]).slice(0,20).map(a=>`<div class="alert"><span class="d">${esc(a.d.slice(5,16).replace('-','/'))}</span><span>${esc(a.t)}</span></div>`).join('')||'<p class="note">아직 알림이 없어요. 찜 목표가 도달·가격 내림·살 것 중고 발견 때 여기와 맥 알림으로 와요.</p>'}</section>
-  ${!token()?`<section><div class="eyebrow">CHANGES</div><div class="sh"><h2>바꾼 것 보내기</h2><span class="more">${S.q.length}건</span></div>
-    <p class="note" style="margin-bottom:10px">찜·옷 추가·살 것 수정은 이 폰에 먼저 반영돼요. 아래 버튼으로 복사해서 Claude 대화창에 붙여 넣으면 옷장에 저장하고 매물 감시에도 반영해요.</p>
-    <div class="btn2"><button class="btn" id="q-copy" ${S.q.length?'':'disabled style="opacity:.35"'}>복사하기</button><button class="btn line" id="q-clear" ${S.q.length?'':'disabled style="opacity:.35"'}>반영됐어요 · 비우기</button></div></section>`:''}
   <section><div class="eyebrow">CONNECT</div><div class="sh"><h2>연결</h2></div>
     <p class="note" style="margin-bottom:10px">${token()?'GitHub 토큰으로 연결됨 ✓ (바꾼 것이 바로 저장돼요)':'비밀번호로 열림 ✓'}</p>
-    ${!token()?'<button class="btn line" id="relock">이 기기 잠그기 (다음에 비밀번호 다시 묻기)</button>':''}
+    ${!token()?'<button class="btn line" id="relock">이 기기 잠그기</button>':''}
     <details style="margin-top:14px"><summary class="note">고급: GitHub 토큰으로 연결</summary><div style="height:8px"></div>
     <label class="f"><span>토큰</span><input id="tok" type="password" placeholder="${token()?'••••••••':'github_pat_…'}" autocomplete="off"></label>
-    <button class="btn" id="tok-save">${token()?'토큰 바꾸기':'연결하기'}</button></details>
-    <p class="note" style="margin-top:14px">매물 갱신 ${esc(w.updated||'-')} (${esc(w.mode||'')}) · 앱 ${APPV}</p></section>`;
+    <button class="btn" id="tok-save">${token()?'토큰 바꾸기':'연결하기'}</button>${token()?'<div style="height:8px"></div><button class="btn ghost" id="tok-del">토큰 지우기</button>':''}</details>
+    <p class="note" style="margin-top:14px">매물 갱신 ${esc(w.updated||'-')} · 앱 ${APPV}</p></section>`;
 }
 function sizeForm(){
   const sz=S.cfg.sizes||{};
   sheet(`<div class="sb"><h3>내 사이즈</h3>
     <label class="f"><span>상의</span><input id="s-top" value="${esc(sz.top||'')}"></label>
-    <div class="f2"><label class="f"><span>어깨 (최소~최대)</span><input id="s-sh" value="${esc((sz.shoulder||[]).join('~'))}"></label>
-    <label class="f"><span>가슴단면 (최소~최대)</span><input id="s-ch" value="${esc((sz.chest||[]).join('~'))}"></label></div>
+    <div class="f2"><label class="f"><span>어깨 최소~최대 (cm)</span><input id="s-sh" value="${esc((sz.shoulder||[]).join('~'))}" placeholder="42~45"><div class="hint" id="s-sh-h"></div></label>
+    <label class="f"><span>가슴단면 최소~최대 (cm)</span><input id="s-ch" value="${esc((sz.chest||[]).join('~'))}" placeholder="49~52"><div class="hint" id="s-ch-h"></div></label></div>
     <label class="f"><span>하의</span><input id="s-w" value="${esc(sz.waist||'')}"></label>
     <label class="f"><span>신발</span><input id="s-shoe" value="${esc(sz.shoe||'')}"></label>
     <label class="f"><span>참고</span><textarea id="s-note">${esc(sz.note||'')}</textarea></label>
     <button class="btn" id="s-save">저장</button></div>`);
-  const rng=s=>{const m=String(s).match(/(\d+(?:\.\d)?)\D+(\d+(?:\.\d)?)/);return m?[+m[1],+m[2]]:null};
-  $('#s-save').onclick=()=>{const v={top:$('#s-top').value,waist:$('#s-w').value,shoe:$('#s-shoe').value,note:$('#s-note').value};
-    const a=rng($('#s-sh').value),b=rng($('#s-ch').value);if(a)v.shoulder=a;if(b)v.chest=b;act({op:'sizes',v},'저장했어요');closeSheet()};
+  const rng=s=>{const m=String(s).trim().match(/^(\d+(?:\.\d)?)\s*[~\-–]\s*(\d+(?:\.\d)?)$/);if(!m)return null;const a=+m[1],b=+m[2];return a>=20&&b<=90&&a<=b?[a,b]:null};
+  const chk=id=>{const el=$('#'+id),h=$('#'+id+'-h');const ok=rng(el.value);h.className='hint'+(ok?'':' bad');h.textContent=ok?'':'최소~최대 두 숫자로 (예: 49~52)';return ok};
+  for(const id of['s-sh','s-ch'])$('#'+id).oninput=()=>chk(id);
+  $('#s-save').onclick=()=>{const a=chk('s-sh'),b=chk('s-ch');
+    if(!a||!b){toast('어깨·가슴은 ‘최소~최대’ 두 숫자로 넣어 주세요');(!a?$('#s-sh'):$('#s-ch')).focus();return}
+    act({op:'sizes',v:{top:$('#s-top').value,waist:$('#s-w').value,shoe:$('#s-shoe').value,note:$('#s-note').value,shoulder:a,chest:b}},'저장했어요 · 실측 판정이 바로 바뀌어요');closeSheet()};
 }
 
 /* ---------- 시트 ---------- */
@@ -494,32 +607,41 @@ $('#sbg').onclick=closeSheet;
 
 /* ---------- 렌더·이벤트 ---------- */
 function render(){
-  renderHead();
-  document.body.classList.toggle('locked',!!S.locked);
+  renderHead();document.body.classList.toggle('locked',!!S.locked);
   if(S.locked){$('#view').innerHTML=`<div class="lock"><div class="logo">KURA</div><p>비밀번호를 넣어 주세요<br>이 기기에서는 한 번만 넣으면 돼요</p>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><button class="btn" id="pin-go">열기</button><div class="err" id="pin-err"></div></div>`;
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호"><button class="btn" id="pin-go">열기</button><div class="err" id="pin-err"></div></div>`;
     $('#pin-go').onclick=unlock;$('#pin').onkeydown=e=>{if(e.key==='Enter')unlock()};setTimeout(()=>$('#pin')?.focus(),50);return}
   $$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  $('#view').innerHTML=({shop:vShop,wish:vWish,closet:vCloset,my:vMy}[S.tab])();
+  $('#view').innerHTML=({shop:vShop,wish:vWish,closet:vCloset,my:vMy}[S.tab]||vShop)();
+  fillPhotos();
   const so=$('#sort');if(so)so.onchange=()=>{S.f.sort=so.value;render()};
+  const cq=$('#cl-q');if(cq)cq.oninput=()=>{S.cl.q=cq.value;const c=S.cfg,f=S.cl.cat,q=cq.value.trim().toLowerCase();
+    let list=(c.items||[]).filter(x=>(x.state||'have')==='have').filter(x=>f==='all'||x.cat===f).filter(x=>!q||[x.brand,x.name,x.type,x.color,x.note,x.size,x.season].join(' ').toLowerCase().includes(q));
+    const so=S.cl.sort;list.sort(so==='price'?(a,b)=>(b.price||0)-(a.price||0):so==='brand'?(a,b)=>(a.brand||'힣').localeCompare(b.brand||'힣'):(a,b)=>(b.date||'').localeCompare(a.date||''));
+    $('#cl-list').innerHTML=closetList(list,S.cl.mode);fillPhotos()};
+  const cs=$('#cl-sort');if(cs)cs.onchange=()=>{S.cl.sort=cs.value;render()};
   const qc=$('#q-copy');if(qc)qc.onclick=async()=>{const txt='[KURA 변경]\n'+JSON.stringify(S.q);try{await navigator.clipboard.writeText(txt);toast('복사했어요 · 대화창에 붙여 넣어 주세요')}catch(e){prompt('복사해서 붙여 넣어 주세요',txt)}};
-  const qx=$('#q-clear');if(qx)qx.onclick=()=>{if(confirm('Claude가 반영했나요? 비울까요?')){S.q=[];ls.set('kura-q',[]);render()}};
-  const rl=$('#relock');if(rl)rl.onclick=()=>{ls.set('kura-key',null);ls.set('kura-cfg',null);ls.set('kura-watch',null);S.cfg=null;S.watch=null;S.locked=true;render()};
+  const rl=$('#relock');if(rl)rl.onclick=()=>{if(S.q.length&&!confirm(`아직 안 보낸 변경 ${S.q.length}건이 있어요. 잠가도 변경은 이 폰에 남아요. 잠글까요?`))return;ls.set('kura-key',null);ls.set('kura-cfg',null);ls.set('kura-watch',null);S.cfg=null;S.watch=null;S.locked=true;render()};
   const ts=$('#tok-save');if(ts)ts.onclick=()=>{const v=$('#tok').value.trim();if(!v)return;ls.set('kura-token',v);toast('연결했어요');load()};
+  const td=$('#tok-del');if(td)td.onclick=()=>{ls.set('kura-token','');toast('토큰을 지웠어요');load()};
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-t],[data-fav],[data-open],[data-kd],[data-cat],[data-view],[data-item],[data-newitem],[data-wish],[data-newwish],[data-gapwish],[data-skip],[data-unskip],[data-favtoggle],[data-hide],[data-editsize]');
+  const t=e.target.closest('[data-t],[data-fav],[data-open],[data-kd],[data-fitonly],[data-cat],[data-view],[data-clmode],[data-item],[data-newitem],[data-wish],[data-newwish],[data-gapwish],[data-skip],[data-unskip],[data-favtoggle],[data-hide],[data-unhide],[data-unhideall],[data-editsize]');
   if(!t)return;const d=t.dataset;
   if(d.t){S.tab=d.t;ls.set('kura-tab',S.tab);window.scrollTo(0,0);render();return}
-  if(d.fav){e.stopPropagation();toggleFav(d.fav);return}
+  if(d.fav){e.stopPropagation();e.preventDefault();toggleFav(d.fav);return}
   if(d.favtoggle){closeSheet();toggleFav(d.favtoggle);return}
-  if(d.hide){act({op:'hide',id:String(d.hide)},'이 매물은 안 보여요');closeSheet();return}
+  if(d.hide){act({op:'hide',id:String(d.hide)},'숨겼어요 · 내 정보에서 되돌릴 수 있어요');closeSheet();return}
+  if(d.unhide){act({op:'unhide',id:String(d.unhide)},'되돌렸어요');return}
+  if('unhideall' in d){[...hidden()].forEach(id=>act({op:'unhide',id}));toast('모두 되돌렸어요');return}
   if(d.open){openListing(d.open);return}
   if(d.kd){S.f.kd=d.kd;render();return}
+  if('fitonly' in d){S.f.fitOnly=!S.f.fitOnly;render();return}
   if(d.cat){S.cl.cat=d.cat;render();return}
   if(d.view){S.cl.view=d.view;render();return}
+  if(d.clmode){S.cl.mode=d.clmode;ls.set('kura-clmode',d.clmode);render();return}
   if(d.item){itemForm(S.cfg.items.find(x=>x.id===d.item));return}
-  if('newitem' in d){itemForm({cat:S.cl.cat!=='all'?S.cl.cat:'상의'});return}
+  if('newitem' in d){itemForm({cat:S.cl.cat!=='all'?S.cl.cat:'상의',state:'have'});return}
   if(d.wish){wishForm(S.cfg.wish.find(x=>x.id===d.wish));return}
   if('newwish' in d){wishForm({});return}
   if(d.gapwish){const[cat,type]=d.gapwish.split('|');wishForm({cat,type,name:type,q:[type]});return}
@@ -528,7 +650,7 @@ document.addEventListener('click',e=>{
   if('editsize' in d){sizeForm();return}
 });
 $('#reload').onclick=()=>{load();toast('다시 불러와요')};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){load()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.locked)load()});
 render();load();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
