@@ -154,7 +154,7 @@ details summary{cursor:pointer}
 <div class="sheet" id="sheet"></div>
 
 <script>
-const APPV='k4';
+const APPV='k5';
 const OWNER='warren0867',REPO='hub-data',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const CFG='closet/closet.json',WATCH='closet/watch.json';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -477,6 +477,7 @@ function wishForm(wi={}){
 
 /* ---------- 옷장 ---------- */
 const STATE={have:'보유',selling:'판매중',sold:'판매완료'};
+const MST=[['sh','어깨'],['ch','가슴'],['len','총장'],['sl','소매']],MSB=[['w','허리단면'],['rise','밑위'],['th','허벅지'],['hem','밑단'],['ins','인심']];
 function vCloset(){
   const c=S.cfg;if(!c)return emptyConn();
   const all=c.items||[],have=all.filter(x=>(x.state||'have')==='have'),cats=Object.keys(c.types||{});
@@ -538,7 +539,7 @@ function itemForm(it={}){
     ${priceField('i-price','산 가격',it.price)}
     <div class="f2"><label class="f"><span>산 날</span><input id="i-date" value="${esc(it.date||'')}" placeholder="2026-12"></label><label class="f"><span>어디서</span><input id="i-where" value="${esc(it.where||'')}"></label></div></details>
     <h4>실측 (cm, 아는 것만)</h4>
-    <div class="f4">${[['sh','어깨'],['ch','가슴'],['len','총장'],['sl','소매']].map(([k,n])=>`<label class="f"><span>${n}</span><input id="i-ms-${k}" inputmode="decimal" value="${esc(ms[k]??'')}"></label>`).join('')}</div>
+    <div id="i-msbox"></div>
     <p class="note" style="margin:-4px 0 12px">잘 맞는 옷에 넣어 두면 매물과 cm 단위로 비교돼요</p>
     <h4>상태</h4>
     <label class="f"><select id="i-state" aria-label="상태">${Object.entries(STATE).map(([k,n])=>`<option value="${k}" ${st===k?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -548,12 +549,13 @@ function itemForm(it={}){
     ${it.id?`<div style="height:8px"></div><button class="btn ghost" id="i-del">옷장에서 빼기</button>`:''}</div>`);
   fillPhotos();bindPrice('i-price');
   const dupf=()=>{if(it.id){$('#i-dup').innerHTML='';return}const tv=$('#i-type').value;const d=owned(tv);$('#i-dup').innerHTML=d.length?`<div class="warn">이미 ${esc(tv)} ${d.length}벌: ${d.map(i=>esc([i.brand,i.name].filter(Boolean).join(' '))).join(', ')}</div>`:''};
-  const fill=()=>{const k=$('#i-cat').value;$('#i-type').innerHTML=(c.types[k]||[]).map(t=>`<option ${it.type===t?'selected':''}>${esc(t)}</option>`).join('')+`<option value="" ${it.type===''?'selected':''}>기타</option>`;dupf()};fill();$('#i-cat').onchange=fill;$('#i-type').onchange=dupf;
+  const msf=()=>{const k=$('#i-cat').value;const keys=k==='하의'?MSB:k==='신발'||k==='소품'?[]:MST;const cur={...ms};$$('[data-ms]').forEach(e=>{if(e.value.trim())cur[e.dataset.ms]=e.value.trim()});$('#i-msbox').innerHTML=keys.length?`<div class="f4" style="grid-template-columns:repeat(${keys.length},1fr)">${keys.map(([k2,n])=>`<label class="f"><span>${n}</span><input data-ms="${k2}" inputmode="decimal" value="${esc(cur[k2]??'')}"></label>`).join('')}</div>`:'<p class="note" style="margin-bottom:12px">이 분류는 실측이 필요 없어요</p>'};
+  const fill=()=>{const k=$('#i-cat').value;msf();$('#i-type').innerHTML=(c.types[k]||[]).map(t=>`<option ${it.type===t?'selected':''}>${esc(t)}</option>`).join('')+`<option value="" ${it.type===''?'selected':''}>기타</option>`;dupf()};fill();$('#i-cat').onchange=fill;$('#i-type').onchange=dupf;
   const sellf=()=>{const s=$('#i-state').value;$('#i-sell').innerHTML=s==='have'?'':`<div class="f2">${priceField('i-ask','판매 희망가',it.askPrice)}${s==='sold'?priceField('i-sold','판 가격',it.soldPrice):'<div></div>'}</div>${s==='sold'?priceField('i-fee','수수료·배송비',it.fee):''}`;bindPrice('i-ask');bindPrice('i-sold');bindPrice('i-fee')};$('#i-state').onchange=sellf;sellf();
   let newImg=null;$('#i-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{newImg=await shrink(f);$('#i-ph').innerHTML=`<img src="${URL.createObjectURL(newImg)}" alt="">`}catch(err){toast('사진을 못 읽었어요')}};
   $('#i-save').onclick=async()=>{
     const pr=readPrices(['i-price','i-ask','i-sold','i-fee']);if(!pr)return;
-    const m={};for(const k of['sh','ch','len','sl']){const s=$('#i-ms-'+k).value.trim();if(!s)continue;const n=Number(s);if(!isFinite(n)||n<10||n>150){toast('실측은 cm 숫자로 넣어 주세요 (10~150)');$('#i-ms-'+k).focus();return}m[k]=n}
+    const m={};for(const e of $$('[data-ms]')){const s=e.value.trim();if(!s)continue;const n=Number(s);if(!isFinite(n)||n<5||n>150){toast('실측은 cm 숫자로 넣어 주세요');e.focus();return}m[e.dataset.ms]=n}
     const id=it.id||'i'+oid();const s=$('#i-state').value;
     const v={id,cat:$('#i-cat').value,type:$('#i-type').value,brand:$('#i-brand').value.trim(),name:$('#i-name').value.trim()||'이름 없음',size:$('#i-size').value.trim(),color:$('#i-color').value.trim(),
       price:pr['i-price'],season:$('#i-season').value,date:$('#i-date').value.trim(),where:$('#i-where').value.trim(),ms:m,state:s,note:$('#i-note').value.trim(),
@@ -563,10 +565,48 @@ function itemForm(it={}){
   $('#i-del')&&($('#i-del').onclick=()=>{if(confirm('옷장에서 뺄까요? (판 옷이면 상태를 ‘판매완료’로 바꾸는 게 좋아요)')){act({op:'delItem',id:it.id},'뺐어요');IDB.del(it.id);closeSheet()}});
 }
 
+
+/* ---------- 내 몸 그림: 가진 옷 실측 평균 → 없으면 내 사이즈 기준 ---------- */
+function bodyStats(){
+  const c=S.cfg,sz=c.sizes||{},have=(c.items||[]).filter(x=>(x.state||'have')!=='sold');
+  const avg=(cat,k)=>{const v=have.filter(x=>(cat==='상의'?['상의','아우터'].includes(x.cat)&&x.type!=='베스트':x.cat===cat)&&x.ms&&x.ms[k]!=null).map(x=>+x.ms[k]);return v.length?{v:+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1),n:v.length}:null};
+  const rg=a=>a&&a.length===2?{v:a.join('~'),n:0}:null;
+  const num=(t,re)=>{const m=String(t||'').match(re);return m?m[1]:null};
+  return{
+    sh:avg('상의','sh')||rg(sz.shoulder),ch:avg('상의','ch')||rg(sz.chest),len:avg('상의','len'),sl:avg('상의','sl'),
+    w:avg('하의','w'),rise:avg('하의','rise'),th:avg('하의','th'),hem:avg('하의','hem'),ins:avg('하의','ins')||(num(sz.waist,/안쪽기장\s*([\d~]+)/)?{v:num(sz.waist,/안쪽기장\s*([\d~]+)/),n:0}:null),
+    ht:num(sz.note,/(\d{3})\s*cm/),wsz:num(sz.waist,/^(\d+)/),top:String(sz.top||'').split('·')[0].trim(),shoe:num(sz.shoe,/^([\d~]+)/)
+  };
+}
+function bodyCard(){
+  const b=bodyStats();
+  const lab=(o,unit='')=>o?`${o.v}${unit}`:'—';
+  const src=o=>o?(o.n?`${o.n}벌 평균`:'기준'):'미입력';
+  const L=[['어깨',b.sh,82],['가슴단면',b.ch,122],['소매',b.sl,170],['총장',b.len,214]];
+  const Rr=[['허리단면',b.w,222],['밑위',b.rise,250],['허벅지',b.th,282],['인심',b.ins,338],['밑단',b.hem,398]];
+  const P={어깨:[126,82],가슴단면:[150,122],소매:[107,170],총장:[132,214],허리단면:[205,222],밑위:[178,250],허벅지:[186,282],인심:[176,338],밑단:[192,398]};
+  const txt=(x,y,n,o,anc)=>`<text x="${x}" y="${y-3}" text-anchor="${anc}" font-size="10.5" fill="#6b6b6b">${n}</text><text x="${x}" y="${y+11}" text-anchor="${anc}" font-size="13" font-weight="800" fill="${o?'#111':'#b5b5b5'}">${esc(lab(o))}</text>`;
+  const line=(x1,y,n)=>{const[px,py]=P[n];return`<path d="M${x1} ${y} L${px} ${py}" stroke="#c9c9c9" stroke-width="1" fill="none"/><circle cx="${px}" cy="${py}" r="2.6" fill="#111"/>`};
+  const svg=`<svg viewBox="0 0 340 450" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="내 사이즈 그림">
+    <g fill="#f3f3f1" stroke="#111" stroke-width="1.4" stroke-linejoin="round">
+      <circle cx="170" cy="40" r="19"/>
+      <path d="M160 58 L160 68 L128 78 Q116 82 114 96 L104 198 L118 200 L128 116 L130 212 L126 300 L134 404 L160 404 L166 262 L170 236 L174 262 L180 404 L206 404 L214 300 L210 212 L212 116 L222 200 L236 198 L226 96 Q224 82 212 78 L180 68 L180 58 Z"/>
+    </g>
+    <path d="M130 212 L210 212" stroke="#111" stroke-width="1.4"/>
+    ${L.map(([n,o,y])=>line(78,y,n)+txt(8,y,n,o,'start')).join('')}
+    ${Rr.map(([n,o,y])=>line(262,y,n)+txt(332,y,n,o,'end')).join('')}
+    <text x="170" y="432" text-anchor="middle" font-size="12" fill="#3d3d3d">${esc([b.ht?'키 '+b.ht:'',b.top?'상의 '+b.top:'',b.wsz?'허리 '+b.wsz:'',b.shoe?'신발 '+b.shoe:''].filter(Boolean).join(' · '))}</text>
+  </svg>`;
+  const rows=[...L,...Rr].map(([n,o])=>`<span class="pill ${o&&o.n?'green':''}">${n} ${src(o)}</span>`).join('');
+  return`<section><div class="eyebrow">MY BODY</div><div class="sh"><h2>내 사이즈 그림</h2></div>${svg}
+    <p class="note" style="margin-top:6px">몸 치수가 아니라 <b>나한테 맞는 옷의 실측</b>(cm, 단면)이에요. 옷장의 옷에 실측을 넣을수록 평균이 정확해져요.</p>
+    <div style="margin-top:8px">${rows}</div></section>`;
+}
+
 /* ---------- 내 정보 ---------- */
 function vMy(){
   const c=S.cfg,sz=c?.sizes||{},w=S.watch||{},hd=[...hidden()];const L=allListings();
-  return`<section><div class="eyebrow">MY SIZE</div><div class="sh"><h2>내 사이즈</h2>${c?'<button class="sbtn" data-editsize>수정</button>':''}</div>
+  return`${c?bodyCard():''}<section><div class="eyebrow">MY SIZE</div><div class="sh"><h2>내 사이즈</h2>${c?'<button class="sbtn" data-editsize>수정</button>':''}</div>
     <dl class="kv"><dt>상의</dt><dd>${esc(sz.top||'-')}</dd><dt>실측 기준</dt><dd>어깨 ${(sz.shoulder||[]).join('~')} · 가슴단면 ${(sz.chest||[]).join('~')} cm</dd>
       <dt>하의</dt><dd>${esc(sz.waist||'-')}</dd><dt>신발</dt><dd>${esc(sz.shoe||'-')}</dd><dt>참고</dt><dd>${esc(sz.note||'')}</dd></dl></section>
   ${!token()?`<section><div class="eyebrow">CHANGES</div><div class="sh"><h2>바꾼 것 보내기</h2><span class="more">${S.q.length}건</span></div>
