@@ -116,6 +116,12 @@ label.f textarea{min-height:64px;resize:vertical}
 .note{font-size:12px;color:var(--ink3);line-height:1.6}
 .list-card{border-top:1px solid var(--ink)}
 .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-right:4px}
+
+.lock{min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.lock .logo{font-size:30px;margin-bottom:6px}.lock p{color:var(--ink3);font-size:13px;margin-bottom:22px;line-height:1.6}
+.lock input{width:220px;text-align:center;font-size:26px;letter-spacing:.4em;border:0;border-bottom:2px solid var(--ink);padding:8px 0;outline:none;background:none}
+.lock .btn{width:220px;margin-top:22px}.lock .err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+body.locked nav.tabs,body.locked #reload{display:none}
 .pill.red{background:#fdecec;color:var(--red)}.pill.green{background:#e8f6ee;color:var(--green)}
 </style>
 </head>
@@ -137,7 +143,7 @@ label.f textarea{min-height:64px;resize:vertical}
 <div class="sheet" id="sheet"></div>
 
 <script>
-const APPV='k1';
+const APPV='k2';
 const OWNER='warren0867',REPO='hub-data',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const CFG='closet/closet.json',WATCH='closet/watch.json';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -206,8 +212,42 @@ async function flush(){
   }catch(e){S.err='저장 대기 중 · '+(e.status||'오프라인')}
   S.flushing=false;renderHead();
 }
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const tb64=b=>{let x='';new Uint8Array(b).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+async function decryptWith(raw,enc){
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(enc.iv)},k,ub64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function deriveRaw(pin,enc){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+  return crypto.subtle.deriveBits({name:'PBKDF2',salt:ub64(enc.salt),iterations:enc.iter,hash:'SHA-256'},base,256);
+}
+function useData(d){
+  S.cfg=S.q.reduce(applyOp,d.cfg);ls.set('kura-cfg',S.cfg);
+  S.watch=d.watch;ls.set('kura-watch',S.watch);S.locked=false;S.err='';
+}
+async function loadPin(){
+  S.syncing=true;renderHead();
+  try{
+    const r=await fetch('data.enc?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('no data');
+    S.enc=await r.json();
+    const kk=ls.get('kura-key',null);
+    if(kk&&kk.salt===S.enc.salt){
+      try{useData(await decryptWith(ub64(kk.k),S.enc))}catch(e){ls.set('kura-key',null);S.locked=true}
+    }else S.locked=true;
+  }catch(e){S.err='오프라인 · 저장된 화면';S.locked=!S.cfg}
+  S.syncing=false;render();
+}
+async function unlock(){
+  const pin=$('#pin').value.trim();if(!pin||!S.enc)return;
+  $('#pin-go').textContent='여는 중…';
+  try{const raw=await deriveRaw(pin,S.enc);useData(await decryptWith(raw,S.enc));ls.set('kura-key',{salt:S.enc.salt,k:tb64(raw)});render();toast('열렸어요')}
+  catch(e){$('#pin-err').textContent='비밀번호가 달라요';$('#pin-go').textContent='열기';$('#pin').value=''}
+}
 async function load(){
-  if(!token()){renderHead();render();return}
+  if(!token())return loadPin();
   S.syncing=true;renderHead();
   try{
     const [c,w]=await Promise.all([getJson(CFG),getJson(WATCH)]);
@@ -219,7 +259,7 @@ async function load(){
 }
 function renderHead(){
   const w=S.watch;
-  $('#upd').textContent=!token()?'MY에서 연결해 주세요':S.syncing?'불러오는 중…':S.err?S.err:(w?`매물 갱신 ${w.updated.slice(5).replace('-','/')}`:'')+(S.q.length?` · 저장 대기 ${S.q.length}`:'');
+  $('#upd').textContent=S.locked?'':!token()&&!S.cfg?'불러오는 중…':S.syncing?'불러오는 중…':S.err?S.err:(w?`매물 갱신 ${w.updated.slice(5).replace('-','/')}`:'')+(S.q.length?(token()?` · 저장 대기 ${S.q.length}`:` · 바꾼 것 ${S.q.length}건 (MY에서 보내기)`):'');
   const fresh=(w?.alerts||[]).some(a=>a.d.slice(0,10)>=new Date(Date.now()+9*36e5-2*864e5).toISOString().slice(0,10));
   $('#dot-shop').hidden=!fresh;
 }
@@ -278,7 +318,7 @@ function vShop(){
     <div class="hs">${l.map(x=>pcard(x,{src:'wish'})).join('')}</div></section>`).join('')}
   <section><p class="note">후르츠패밀리 매물을 매일 아침·저녁 자동으로 훑어요. 가성비순 = 품목별 기준가 대비 판매가가 낮은 순서.</p></section>`;
 }
-function emptyConn(){return`<section><div class="empty">아직 데이터가 없어요.<br>MY 탭에서 연결해 주세요.</div></section>`}
+function emptyConn(){return`<section><div class="empty">불러오는 중이에요…</div></section>`}
 
 /* ---------- 매물 상세 ---------- */
 function openListing(id){
@@ -421,10 +461,15 @@ function vMy(){
       <dt>하의</dt><dd>${esc(sz.waist||'-')}</dd><dt>신발</dt><dd>${esc(sz.shoe||'-')}</dd><dt>참고</dt><dd>${esc(sz.note||'')}</dd></dl></section>
   <section><div class="eyebrow">NOTICE</div><div class="sh"><h2>알림 기록</h2></div>
     ${(w.alerts||[]).slice(0,20).map(a=>`<div class="alert"><span class="d">${esc(a.d.slice(5,16).replace('-','/'))}</span><span>${esc(a.t)}</span></div>`).join('')||'<p class="note">아직 알림이 없어요. 찜 목표가 도달·가격 내림·살 것 중고 발견 때 여기와 맥 알림으로 와요.</p>'}</section>
+  ${!token()?`<section><div class="eyebrow">CHANGES</div><div class="sh"><h2>바꾼 것 보내기</h2><span class="more">${S.q.length}건</span></div>
+    <p class="note" style="margin-bottom:10px">찜·옷 추가·살 것 수정은 이 폰에 먼저 반영돼요. 아래 버튼으로 복사해서 Claude 대화창에 붙여 넣으면 옷장에 저장하고 매물 감시에도 반영해요.</p>
+    <div class="btn2"><button class="btn" id="q-copy" ${S.q.length?'':'disabled style="opacity:.35"'}>복사하기</button><button class="btn line" id="q-clear" ${S.q.length?'':'disabled style="opacity:.35"'}>반영됐어요 · 비우기</button></div></section>`:''}
   <section><div class="eyebrow">CONNECT</div><div class="sh"><h2>연결</h2></div>
-    <p class="note" style="margin-bottom:10px">${token()?'연결됨 ✓':'GitHub 토큰을 넣으면 옷장이 불러와져요. (통합앱에 쓰던 hub-data 토큰과 같은 것)'}</p>
+    <p class="note" style="margin-bottom:10px">${token()?'GitHub 토큰으로 연결됨 ✓ (바꾼 것이 바로 저장돼요)':'비밀번호로 열림 ✓'}</p>
+    ${!token()?'<button class="btn line" id="relock">이 기기 잠그기 (다음에 비밀번호 다시 묻기)</button>':''}
+    <details style="margin-top:14px"><summary class="note">고급: GitHub 토큰으로 연결</summary><div style="height:8px"></div>
     <label class="f"><span>토큰</span><input id="tok" type="password" placeholder="${token()?'••••••••':'github_pat_…'}" autocomplete="off"></label>
-    <button class="btn" id="tok-save">${token()?'토큰 바꾸기':'연결하기'}</button>
+    <button class="btn" id="tok-save">${token()?'토큰 바꾸기':'연결하기'}</button></details>
     <p class="note" style="margin-top:14px">매물 갱신 ${esc(w.updated||'-')} (${esc(w.mode||'')}) · 앱 ${APPV}</p></section>`;
 }
 function sizeForm(){
@@ -450,9 +495,16 @@ $('#sbg').onclick=closeSheet;
 /* ---------- 렌더·이벤트 ---------- */
 function render(){
   renderHead();
+  document.body.classList.toggle('locked',!!S.locked);
+  if(S.locked){$('#view').innerHTML=`<div class="lock"><div class="logo">KURA</div><p>비밀번호를 넣어 주세요<br>이 기기에서는 한 번만 넣으면 돼요</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><button class="btn" id="pin-go">열기</button><div class="err" id="pin-err"></div></div>`;
+    $('#pin-go').onclick=unlock;$('#pin').onkeydown=e=>{if(e.key==='Enter')unlock()};setTimeout(()=>$('#pin')?.focus(),50);return}
   $$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
   $('#view').innerHTML=({shop:vShop,wish:vWish,closet:vCloset,my:vMy}[S.tab])();
   const so=$('#sort');if(so)so.onchange=()=>{S.f.sort=so.value;render()};
+  const qc=$('#q-copy');if(qc)qc.onclick=async()=>{const txt='[KURA 변경]\n'+JSON.stringify(S.q);try{await navigator.clipboard.writeText(txt);toast('복사했어요 · 대화창에 붙여 넣어 주세요')}catch(e){prompt('복사해서 붙여 넣어 주세요',txt)}};
+  const qx=$('#q-clear');if(qx)qx.onclick=()=>{if(confirm('Claude가 반영했나요? 비울까요?')){S.q=[];ls.set('kura-q',[]);render()}};
+  const rl=$('#relock');if(rl)rl.onclick=()=>{ls.set('kura-key',null);ls.set('kura-cfg',null);ls.set('kura-watch',null);S.cfg=null;S.watch=null;S.locked=true;render()};
   const ts=$('#tok-save');if(ts)ts.onclick=()=>{const v=$('#tok').value.trim();if(!v)return;ls.set('kura-token',v);toast('연결했어요');load()};
 }
 document.addEventListener('click',e=>{
