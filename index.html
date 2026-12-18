@@ -162,7 +162,7 @@ details summary{cursor:pointer}
 <div class="sheet" id="sheet"></div>
 
 <script>
-const APPV='k10';
+const APPV='k11';
 const OWNER='warren0867',REPO='hub-data',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const CFG='closet/closet.json',WATCH='closet/watch.json';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -244,6 +244,7 @@ function applyOp(c,o){
     case'unhide':c.hidden=c.hidden.filter(x=>String(x)!==String(o.id));break;
     case'skip':c.skipTypes=o.on?[...new Set([...c.skipTypes,o.type])]:c.skipTypes.filter(t=>t!==o.type);break;
     case'sizes':c.sizes={...(c.sizes||{}),...o.v};break;
+    case'codiPin':c.codiPin=o.v;break;
   }
   return c;
 }
@@ -658,7 +659,8 @@ function vCodi(){
   const r=rnd(date+':'+(S.codiN||0));const look=[];
   const outs=plan.outs.map(k=>pick(by(k),r,rain?x=>x.type==='가죽재킷':null)).filter(Boolean);
   look.push(...outs);const top=pick(by(plan.top),r)||pick(by('topL|topS'),r);if(top)look.push(top);
-  const bot=pick(by(plan.bot),r)||pick(by('pants'),r);if(bot)look.push(bot);
+  const pin=c.codiPin&&c.codiPin.until>=date&&have.find(x=>x.id===c.codiPin.bot);
+  const bot=(pin&&plan.bot!=='shorts'?pin:null)||pick(by(plan.bot),r)||pick(by('pants'),r);if(bot)look.push(bot);
   const shoe=pick(have.filter(x=>x.cat==='신발'),r,x=>(rain||t<5)?!/부츠/.test(x.type+x.name):t>=22&&/부츠/.test(x.type+x.name));if(shoe)look.push(shoe);
   if(plan.scarf){const sc=pick(by('scarf'),r);if(sc)look.push(sc)}
   const cell=(lab,v)=>`<div><b>${v==null?'-':v+'°'}</b><span>${lab}</span></div>`;
@@ -668,6 +670,7 @@ function vCodi(){
     <div class="alert"><span>${rain?'☔ 비 '+pop+'% · ':''}${esc(plan.why)}${tPm!=null&&t!=null&&tPm-t>=7?` · 낮엔 ${tPm-t}° 더 따뜻해요, 벗기 쉬운 겉옷으로`:''}</span></div>
     <div class="list-card">${look.map(x=>`<button class="row" data-item="${esc(x.id)}"><div class="thumb" data-photo="${esc(x.id)}">${iconFor(x)}</div>
       <div class="tx"><div class="t1">${esc(x.brand||x.type||'')}</div><div class="t2">${esc(x.name)}</div><div class="t3">${esc([x.cat,x.type,x.size].filter(Boolean).join(' · '))}</div></div></button>`).join('')||'<div class="empty">옷장에 맞는 옷이 없어요</div>'}</div>
+    ${pin?`<p class="note" style="margin-top:10px">📌 바지는 <b>${esc(pin.brand+' '+pin.name)}</b> 고정 · ${esc(c.codiPin.until.slice(5).replace('-','/'))}까지 <button class="sbtn" data-unpin style="margin-left:6px">고정 풀기</button></p>`:''}
     <div style="height:12px"></div><button class="btn line" data-codinext>다른 조합 보기</button>
     <p class="note" style="margin-top:12px">따릉이 출근 기준으로 아침·저녁 중 더 추운 체감온도에 맞춰요. 날씨: Open-Meteo, 1시간마다 갱신.</p></section>`;
 }
@@ -758,7 +761,7 @@ function render(){
   const td=$('#tok-del');if(td)td.onclick=()=>{ls.set('kura-token','');toast('토큰을 지웠어요');load()};
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-close],[data-t],[data-fav],[data-open],[data-kd],[data-fitonly],[data-cat],[data-view],[data-clmode],[data-item],[data-newitem],[data-wish],[data-newwish],[data-gapwish],[data-skip],[data-unskip],[data-favtoggle],[data-hide],[data-unhide],[data-unhideall],[data-editsize],[data-bodyg],[data-codiday],[data-codinext]');
+  const t=e.target.closest('[data-close],[data-t],[data-fav],[data-open],[data-kd],[data-fitonly],[data-cat],[data-view],[data-clmode],[data-item],[data-newitem],[data-wish],[data-newwish],[data-gapwish],[data-skip],[data-unskip],[data-favtoggle],[data-hide],[data-unhide],[data-unhideall],[data-editsize],[data-bodyg],[data-codiday],[data-codinext],[data-unpin]');
   if(!t)return;const d=t.dataset;
   if(d.t){S.tab=d.t;ls.set('kura-tab',S.tab);window.scrollTo(0,0);render();return}
   if(d.fav){e.stopPropagation();e.preventDefault();toggleFav(d.fav);return}
@@ -784,6 +787,7 @@ document.addEventListener('click',e=>{
   if(d.bodyg){S.bodyG=d.bodyg;render();return}
   if(d.codiday){S.codiDay=+d.codiday;S.codiN=0;render();return}
   if('codinext' in d){S.codiN=(S.codiN||0)+1;render();return}
+  if('unpin' in d){act({op:'codiPin',v:null},'바지 고정을 풀었어요');return}
 });
 $('#reload').onclick=()=>{load();toast('다시 불러와요')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!S.locked)load()});
