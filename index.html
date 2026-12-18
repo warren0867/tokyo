@@ -27,7 +27,7 @@ header .in{max-width:var(--max);margin:0 auto;padding:calc(env(safe-area-inset-t
 .hbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
 .hbtn svg{width:21px;height:21px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav)}
+nav.tabs .in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav)}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--ink3);position:relative}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button.on{color:var(--ink)}
@@ -146,7 +146,6 @@ details summary{cursor:pointer}
 <div class="wrap"><main id="view"></main></div>
 <nav class="tabs"><div class="in">
   <button data-t="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>매물<span class="dot" id="dot-shop" hidden></span></button>
-  <button data-t="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>살 것</button>
   <button data-t="closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 5a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V9l8.5 6.3a1 1 0 0 1-.6 1.8H4.1a1 1 0 0 1-.6-1.8L12 9"/></svg>옷장</button>
   <button data-t="codi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>코디</button>
   <button data-t="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></svg>내 정보<span class="dot" id="dot-my" hidden></span></button>
@@ -155,7 +154,7 @@ details summary{cursor:pointer}
 <div class="sheet" id="sheet"></div>
 
 <script>
-const APPV='k7';
+const APPV='k9';
 const OWNER='warren0867',REPO='hub-data',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const CFG='closet/closet.json',WATCH='closet/watch.json';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -219,7 +218,7 @@ async function getJson(p){const r=await gh(p);if(!r)return{data:null,sha:null};l
 async function putJson(p,data,sha,msg){return gh(p,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(data,null,1)+'\n'),...(sha?{sha}:{})})})}
 
 /* ---------- 상태·변경(ops) ---------- */
-const S={cfg:ls.get('kura-cfg',null),watch:ls.get('kura-watch',null),q:ls.get('kura-q',[]),tab:ls.get('kura-tab','shop'),
+const S={cfg:ls.get('kura-cfg',null),watch:ls.get('kura-watch',null),q:ls.get('kura-q',[]),tab:(t=>t==='wish'?'shop':t)(ls.get('kura-tab','shop')),
   f:{kd:'all',sort:'score',fitOnly:false},cl:{cat:'all',view:'items',q:'',sort:'recent',mode:ls.get('kura-clmode','list')},err:'',locked:false};
 S.q=S.q.map(o=>o.oid?o:{...o,oid:oid()});
 /* 앱과 맥(kura_apply.py)이 같은 규칙으로 적용 */
@@ -586,24 +585,32 @@ function bodyCard(){
   const b=bodyStats();
   const lab=(o,unit='')=>o?`${o.v}${unit}`:'—';
   const src=o=>o?(o.n?`${o.n}벌 평균`:'기준'):'미입력';
-  const L=[['어깨',b.sh,82],['가슴단면',b.ch,122],['소매',b.sl,170],['총장',b.len,214]];
-  const Rr=[['허리단면',b.w,222],['밑위',b.rise,250],['허벅지',b.th,282],['인심',b.ins,338],['밑단',b.hem,398]];
-  const P={어깨:[126,82],가슴단면:[150,122],소매:[107,170],총장:[132,214],허리단면:[205,222],밑위:[178,250],허벅지:[186,282],인심:[176,338],밑단:[192,398]};
-  const txt=(x,y,n,o,anc)=>`<text x="${x}" y="${y-3}" text-anchor="${anc}" font-size="10.5" fill="#6b6b6b">${n}</text><text x="${x}" y="${y+11}" text-anchor="${anc}" font-size="13" font-weight="800" fill="${o?'#111':'#b5b5b5'}">${esc(lab(o))}</text>`;
-  const line=(x1,y,n)=>{const[px,py]=P[n];return`<path d="M${x1} ${y} L${px} ${py}" stroke="#c9c9c9" stroke-width="1" fill="none"/><circle cx="${px}" cy="${py}" r="2.6" fill="#111"/>`};
+  const L=[['어깨',b.sh],['가슴단면',b.ch],['소매',b.sl],['총장',b.len]];
+  const Rr=[['허리단면',b.w],['밑위',b.rise],['허벅지',b.th],['인심',b.ins],['밑단',b.hem]];
+  const RED='#d8262c';
+  const seg=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*4,ny=dx/l*4;
+    return`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${RED}" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M${x1-nx} ${y1-ny} L${x1+nx} ${y1+ny} M${x2-nx} ${y2-ny} L${x2+nx} ${y2+ny}" stroke="${RED}" stroke-width="1.6"/>`};
+  const tx=(x,y,n,o,anc='middle')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="11.5" font-weight="700" fill="${o?'#111':'#b5b5b5'}" paint-order="stroke" stroke="#fff" stroke-width="3">${n} <tspan fill="${o?RED:'#b5b5b5'}" font-weight="900">${esc(lab(o))}</tspan></text>`;
   const svg=`<svg viewBox="0 0 340 450" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="내 사이즈 그림">
     <g fill="#f3f3f1" stroke="#111" stroke-width="1.4" stroke-linejoin="round">
       <circle cx="170" cy="40" r="19"/>
       <path d="M160 58 L160 68 L128 78 Q116 82 114 96 L104 198 L118 200 L128 116 L130 212 L126 300 L134 404 L160 404 L166 262 L170 236 L174 262 L180 404 L206 404 L214 300 L210 212 L212 116 L222 200 L236 198 L226 96 Q224 82 212 78 L180 68 L180 58 Z"/>
     </g>
     <path d="M130 212 L210 212" stroke="#111" stroke-width="1.4"/>
-    ${L.map(([n,o,y])=>line(78,y,n)+txt(8,y,n,o,'start')).join('')}
-    ${Rr.map(([n,o,y])=>line(262,y,n)+txt(332,y,n,o,'end')).join('')}
-    <text x="170" y="432" text-anchor="middle" font-size="12" fill="#3d3d3d">${esc([b.ht?'키 '+b.ht:'',b.top?'상의 '+b.top:'',b.wsz?'허리 '+b.wsz:'',b.shoe?'신발 '+b.shoe:''].filter(Boolean).join(' · '))}</text>
+    ${seg(128,78,212,78)}${tx(170,93,'어깨',b.sh)}
+    ${seg(129,124,211,124)}${tx(170,139,'가슴',b.ch)}
+    ${seg(196,70,196,210)}${tx(190,178,'총장',b.len,'end')}
+    ${seg(124,82,108,197)}${tx(102,145,'소매',b.sl,'end')}
+    ${seg(130,218,210,218)}${tx(124,222,'허리',b.w,'end')}
+    ${seg(170,220,170,236)}${tx(222,232,'밑위',b.rise,'start')}
+    ${seg(174,262,213,262)}${tx(222,266,'허벅지',b.th,'start')}
+    ${seg(172,242,181,400)}${tx(222,336,'인심',b.ins,'start')}
+    ${seg(180,412,206,412)}${tx(214,416,'밑단',b.hem,'start')}
+    <text x="170" y="440" text-anchor="middle" font-size="12" fill="#3d3d3d">${esc([b.ht?'키 '+b.ht:'',b.wsz?'허리 '+b.wsz:'',b.shoe?'신발 '+b.shoe:''].filter(Boolean).join(' · '))}</text>
   </svg>`;
   const rows=[...L,...Rr].map(([n,o])=>`<span class="pill ${o&&o.n?'green':''}">${n} ${src(o)}</span>`).join('');
   return`<section><div class="eyebrow">MY BODY</div><div class="sh"><h2>내 사이즈 그림</h2></div><div class="chips">${['셔츠','티','아우터'].map(k=>`<button class="chip ${(S.bodyG||'셔츠')===k?'on':''}" data-bodyg="${k}">${k==='셔츠'?'긴팔 셔츠':k} 기준</button>`).join('')}</div>${svg}
-    <p class="note" style="margin-top:6px">몸 치수가 아니라 <b>나한테 맞는 옷의 실측</b>(cm, 단면)이에요. 2026년 4월 26일 이후 산 옷과 내 것으로 확인한 옷만 평균 내요. 옷장의 옷에 실측을 넣을수록 정확해져요.</p>
+    <p class="note" style="margin-top:6px">빨간 점선 = 재는 구간, 숫자 = cm. 몸 치수가 아니라 <b>나한테 맞는 옷의 실측</b>(가슴·허리·허벅지·밑단은 단면)이에요. 2026년 4월 26일 이후 산 옷과 내 것으로 확인한 옷만 평균 내요. 옷장의 옷에 실측을 넣을수록 정확해져요.</p>
     <div style="margin-top:8px">${rows}</div></section>`;
 }
 
@@ -709,7 +716,7 @@ function render(){
     <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호"><button class="btn" id="pin-go">열기</button><div class="err" id="pin-err"></div></div>`;
     $('#pin-go').onclick=unlock;$('#pin').onkeydown=e=>{if(e.key==='Enter')unlock()};setTimeout(()=>$('#pin')?.focus(),50);return}
   $$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  $('#view').innerHTML=({shop:vShop,wish:vWish,closet:vCloset,codi:vCodi,my:vMy}[S.tab]||vShop)();
+  $('#view').innerHTML=({shop:()=>vShop()+vWish(),closet:vCloset,codi:vCodi,my:vMy}[S.tab]||vShop)();
   fillPhotos();
   const so=$('#sort');if(so)so.onchange=()=>{S.f.sort=so.value;render()};
   const cq=$('#cl-q');if(cq)cq.oninput=()=>{S.cl.q=cq.value;const c=S.cfg,f=S.cl.cat,q=cq.value.trim().toLowerCase();
