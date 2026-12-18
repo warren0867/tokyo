@@ -154,7 +154,7 @@ details summary{cursor:pointer}
 <div class="sheet" id="sheet"></div>
 
 <script>
-const APPV='k3';
+const APPV='k4';
 const OWNER='warren0867',REPO='hub-data',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const CFG='closet/closet.json',WATCH='closet/watch.json';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -490,7 +490,7 @@ function vCloset(){
     const mode=S.cl.mode;
     body=`<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cl-q" placeholder="브랜드·이름·색상·메모로 찾기" value="${esc(S.cl.q)}"></div>
       <div class="chips">${['all',...cats].map(k=>`<button class="chip ${f===k?'on':''}" data-cat="${k}">${k==='all'?'전체':k} ${k==='all'?have.length:have.filter(x=>x.cat===k).length}</button>`).join('')}</div>
-      <div class="tools"><select id="cl-sort" aria-label="정렬"><option value="recent" ${so==='recent'?'selected':''}>최근 구매순</option><option value="price" ${so==='price'?'selected':''}>구매가 높은순</option><option value="brand" ${so==='brand'?'selected':''}>브랜드순</option></select>
+      <div class="tools"><select id="cl-sort" aria-label="정렬"><option value="recent" ${so==='recent'?'selected':''}>최근순</option><option value="brand" ${so==='brand'?'selected':''}>브랜드순</option></select>
         <div class="vt"><button class="${mode==='list'?'on':''}" data-clmode="list">목록</button><button class="${mode==='grid'?'on':''}" data-clmode="grid">사진</button></div></div>
       <div id="cl-list">${closetList(list,mode)}</div>
       <button class="fab" data-newitem>＋ 옷 추가</button>`;
@@ -505,21 +505,21 @@ function vCloset(){
     body=`<p class="note" style="margin-bottom:10px">옷을 눌러 상태를 ‘판매중·판매완료’로 바꾸면 여기 모여요. 회수금 = 판 가격 − 수수료·배송비.</p>
       ${sell.length?`<div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><b>${sell.filter(x=>x.state==='selling').length}</b><span>판매중</span></div><div><b>${got?man(got):'-'}</b><span>회수금</span></div></div>
       <div class="list-card">${sell.map(x=>`<button class="row" data-item="${esc(x.id)}"><div class="thumb" data-photo="${esc(x.id)}">${iconFor(x)}</div><div class="tx"><div class="t1">${esc(x.brand||'')}</div><div class="t2">${esc(x.name)}</div>
-        <div class="t3"><span class="pill ${x.state==='sold'?'dark':''}">${STATE[x.state]}</span>산 값 ${won(x.price)||'-'}${x.state==='selling'?` · 희망 ${won(x.askPrice)||'-'}`:''}</div></div>
-        <div class="rt">${x.state==='sold'?`<div class="big">${won(net(x))}</div><div class="t3 ${net(x)-(x.price||0)>=0?'pos':'neg'}">${x.price?(net(x)-x.price>=0?'+':'')+won(net(x)-x.price):''}</div>`:''}</div></button>`).join('')}</div>`:'<div class="empty">판매 중인 옷이 없어요</div>'}`;
+        <div class="t3"><span class="pill ${x.state==='sold'?'dark':''}">${STATE[x.state]}</span>${x.state==='selling'?`희망 ${won(x.askPrice)||'-'}`:''}</div></div>
+        <div class="rt">${x.state==='sold'?`<div class="big">${won(net(x))}</div>`:''}</div></button>`).join('')}</div>`:'<div class="empty">판매 중인 옷이 없어요</div>'}`;
   }
   return`<section><div class="eyebrow">MY CLOSET</div>
-    <div class="stats"><div><b>${have.length}</b><span>보유</span></div><div><b>${gaps.length}</b><span>부족한 옷</span></div><div><b>${spent?man(spent):'-'}</b><span>구매금액 · ${priced.length}/${have.length}개 입력</span></div></div>
+    <div class="stats"><div><b>${have.length}</b><span>보유</span></div><div><b>${gaps.length}</b><span>부족한 옷</span></div><div><b>${have.filter(x=>x.ms&&(x.ms.sh||x.ms.ch)).length}</b><span>실측 입력</span></div></div>
     <div class="seg"><button class="${v==='items'?'on':''}" data-view="items">옷</button><button class="${v==='gaps'?'on':''}" data-view="gaps">부족한 옷 ${gaps.length?`<span class="pill red">${gaps.length}</span>`:''}</button><button class="${v==='sell'?'on':''}" data-view="sell">판매</button></div>
     ${body}</section>`;
 }
 function closetList(list,mode){
   if(!list.length)return'<div class="empty">찾는 옷이 없어요</div>';
   if(mode==='grid')return`<div class="grid">${list.map(x=>`<button class="p" data-item="${esc(x.id)}"><div class="tile" data-photo="${esc(x.id)}">${iconFor(x)}</div>
-    <div class="br">${esc(x.brand||x.type||'')}</div><div class="nm">${esc(x.name)}</div><div class="meta">${[x.size,x.price?man(x.price):''].filter(Boolean).map(esc).join(' · ')}</div></button>`).join('')}</div>`;
+    <div class="br">${esc(x.brand||x.type||'')}</div><div class="nm">${esc(x.name)}</div><div class="meta">${[x.size,x.color].filter(Boolean).map(esc).join(' · ')}</div></button>`).join('')}</div>`;
   return`<div class="list-card">${list.map(x=>`<button class="row" data-item="${esc(x.id)}"><div class="thumb" data-photo="${esc(x.id)}">${iconFor(x)}</div>
-    <div class="tx"><div class="t1">${esc(x.brand||'')}</div><div class="t2">${esc(x.name)}</div><div class="t3">${[x.type,x.size,x.color,x.date?x.date.slice(0,7):''].filter(Boolean).map(esc).join(' · ')}</div></div>
-    <div class="rt">${x.price?`<div class="big" style="font-size:14.5px">${won(x.price)}</div>`:''}${x.ms&&(x.ms.sh||x.ms.ch)?'<div class="t3">실측 있음</div>':''}</div></button>`).join('')}</div>`;
+    <div class="tx"><div class="t1">${esc(x.brand||'')}</div><div class="t2">${esc(x.name)}</div><div class="t3">${[x.type,x.size,x.color].filter(Boolean).map(esc).join(' · ')}</div></div>
+    <div class="rt">${x.ms&&(x.ms.sh||x.ms.ch)?'<div class="t3">실측 있음</div>':''}</div></button>`).join('')}</div>`;
 }
 function itemForm(it={}){
   const c=S.cfg,cats=Object.keys(c.types||{}),ms=it.ms||{},st=it.state||'have';
@@ -533,8 +533,10 @@ function itemForm(it={}){
     <label class="f"><span>브랜드</span><input id="i-brand" value="${esc(it.brand||'')}"></label>
     <label class="f"><span>이름</span><input id="i-name" value="${esc(it.name||'')}"></label>
     <div class="f2"><label class="f"><span>사이즈</span><input id="i-size" value="${esc(it.size||'')}"></label><label class="f"><span>색상</span><input id="i-color" value="${esc(it.color||'')}"></label></div>
-    <div class="f2">${priceField('i-price','산 가격',it.price)}<label class="f"><span>계절</span><select id="i-season">${['','사계절','봄·가을','여름','겨울'].map(s=>`<option ${(it.season||'')===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
-    <div class="f2"><label class="f"><span>산 날</span><input id="i-date" value="${esc(it.date||'')}" placeholder="2026-12"></label><label class="f"><span>어디서</span><input id="i-where" value="${esc(it.where||'')}"></label></div>
+    <div class="f2"><label class="f"><span>계절</span><select id="i-season">${['','사계절','봄·가을','여름','겨울'].map(s=>`<option ${(it.season||'')===s?'selected':''}>${s}</option>`).join('')}</select></label><div></div></div>
+    <details style="margin:4px 0 12px"><summary class="note">구매 정보 (눌러서 보기)</summary><div style="height:8px"></div>
+    ${priceField('i-price','산 가격',it.price)}
+    <div class="f2"><label class="f"><span>산 날</span><input id="i-date" value="${esc(it.date||'')}" placeholder="2026-12"></label><label class="f"><span>어디서</span><input id="i-where" value="${esc(it.where||'')}"></label></div></details>
     <h4>실측 (cm, 아는 것만)</h4>
     <div class="f4">${[['sh','어깨'],['ch','가슴'],['len','총장'],['sl','소매']].map(([k,n])=>`<label class="f"><span>${n}</span><input id="i-ms-${k}" inputmode="decimal" value="${esc(ms[k]??'')}"></label>`).join('')}</div>
     <p class="note" style="margin:-4px 0 12px">잘 맞는 옷에 넣어 두면 매물과 cm 단위로 비교돼요</p>
