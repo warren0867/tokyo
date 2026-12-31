@@ -322,10 +322,12 @@ function renderHead(){
 
 /* ---------- 사이즈 판정 (화면에서 매번 계산 → 내 사이즈 바꾸면 바로 반영) ---------- */
 function rangeState(v,[lo,hi],slack){if(v==null)return null;if(v<lo-1)return'small';if(v<=hi)return'in';if(v<=hi+slack)return'roomy';return'big'}
+/* 티는 셔츠보다 작게 입음: sizes.tee 기준을 따로 씀 */
+function topRange(kd,k){const sz=S.cfg?.sizes||{};return(kd==='티'&&sz.tee?.[k])||sz[k]||(k==='chest'?[49,52]:[42,45])}
 function fitInfo(x){
   const kd=x.kd||'';if(kd==='하의'||kd==='신발')return{k:'na',label:''};
-  const sz=S.cfg?.sizes||{};const ms=x.ms||{};const outer=kd==='아우터';
-  const c=rangeState(ms.ch,sz.chest||[49,52],outer?4:2),s=rangeState(ms.sh,sz.shoulder||[42,45],outer?3:1);
+  const ms=x.ms||{};const outer=kd==='아우터';
+  const c=rangeState(ms.ch,topRange(kd,'chest'),outer?4:2),s=rangeState(ms.sh,topRange(kd,'shoulder'),outer?3:1);
   if(!c&&!s)return{k:'unk',label:'실측 미확인'};
   if(c==='big'||s==='big')return{k:'big',label:'클 수 있음'};
   if(c==='small'||s==='small')return{k:'small',label:'작을 수 있음'};
@@ -412,7 +414,7 @@ function openListing(id,keep){
     const rows=[['어깨','sh'],['가슴','ch'],['총장','len'],['소매','sl']];
     if(ref){t.innerHTML=`<tr><th></th><th>내 옷</th><th>이 매물</th><th>차이</th></tr>`+rows.map(([n,k])=>{const a=ref.ms?.[k],b=ms[k];const d=a!=null&&b!=null?+(b-a).toFixed(1):null;
       return`<tr><td class="l">${n}</td><td>${a??'-'}</td><td>${b??'-'}</td><td class="${d==null?'':Math.abs(d)<=1?'pos':Math.abs(d)>=3?'neg':''}">${d==null?'-':(d>0?'+':'')+d+'cm'}</td></tr>`}).join('')}
-    else{const rg=k=>k==='sh'?(sz.shoulder||[]).join('~'):k==='ch'?(sz.chest||[]).join('~'):'-';
+    else{const rg=k=>k==='sh'?topRange(x.kd,'shoulder').join('~'):k==='ch'?topRange(x.kd,'chest').join('~'):'-';
       t.innerHTML=`<tr><th></th><th>내 기준</th><th>이 매물</th></tr>`+rows.map(([n,k])=>`<tr><td class="l">${n}</td><td>${rg(k)}</td><td>${ms[k]??'-'}</td></tr>`).join('')}};
   draw();const sel=$('#cmp-ref');if(sel)sel.onchange=draw;
 }
@@ -679,7 +681,7 @@ function vCodi(){
 function vMy(){
   const c=S.cfg,sz=c?.sizes||{},w=S.watch||{},hd=[...hidden()];const L=allListings();
   return`${c?bodyCard():''}<section><div class="eyebrow">MY SIZE</div><div class="sh"><h2>내 사이즈</h2>${c?'<button class="sbtn" data-editsize>수정</button>':''}</div>
-    <dl class="kv"><dt>상의</dt><dd>${esc(sz.top||'-')}</dd><dt>실측 기준</dt><dd>어깨 ${(sz.shoulder||[]).join('~')} · 가슴단면 ${(sz.chest||[]).join('~')} cm</dd>
+    <dl class="kv"><dt>상의</dt><dd>${esc(sz.top||'-')}</dd><dt>실측 기준</dt><dd>어깨 ${(sz.shoulder||[]).join('~')} · 가슴단면 ${(sz.chest||[]).join('~')} cm${sz.tee?`<br>티는 어깨 ${sz.tee.shoulder.join('~')} · 가슴단면 ${sz.tee.chest.join('~')} cm`:''}</dd>
       <dt>하의</dt><dd>${esc(sz.waist||'-')}</dd><dt>신발</dt><dd>${esc(sz.shoe||'-')}</dd><dt>참고</dt><dd>${esc(sz.note||'')}</dd></dl></section>
   ${!token()?`<section><div class="eyebrow">CHANGES</div><div class="sh"><h2>바꾼 것 보내기</h2><span class="more">${S.q.length}건</span></div>
     <p class="note" style="margin-bottom:10px">${S.q.length?'찜·옷 추가 같은 변경이 이 폰에 있어요. 복사해서 Claude 대화창에 붙여 넣으면 옷장에 저장해요. <b>저장되면 다음에 열 때 자동으로 사라져요</b> — 직접 지울 필요 없어요.':'보낼 변경이 없어요. 폰에서 바꾼 건 여기 모였다가, 저장되면 자동으로 사라져요.'}</p>
